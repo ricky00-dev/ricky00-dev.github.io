@@ -32,7 +32,7 @@ const credentials = [
 const highlights = [
   { value: "1.2s → 178ms", label: "두 글자 검색 응답 (Keepsa 운영)" },
   { value: "TOTP 2FA", label: "운영 콘솔 2단계 인증 직접 구현" },
-  { value: "129건", label: "머지된 PR (Keepsa 52 · 불앤베어 47 · Union 30)" },
+  { value: "152건", label: "머지된 PR (Keepsa 52 · 불앤베어 70 · Union 30)" },
 ];
 
 // How many cases get the full write-up; the rest are listed briefly.
@@ -83,6 +83,8 @@ function ProjectSection({ p }: { p: Project }) {
   ];
   const phones = p.gallery?.filter((g) => g.phone) ?? [];
   const wide = p.gallery?.find((g) => !g.phone);
+  // Demo, report and live links; the repo is already in the header and PRs are cited inline.
+  const extra = p.links.filter((l) => l.href !== p.repo && !l.label.includes("PR"));
 
   return (
     <section className="break-before-page">
@@ -96,6 +98,15 @@ function ProjectSection({ p }: { p: Project }) {
       <p className="mt-1.5 text-muted">
         {p.tagline}. {p.summary}
       </p>
+      {extra.length > 0 && (
+        <div className="mt-1.5 flex flex-wrap gap-x-4 text-[8.5pt]">
+          {extra.map((l) => (
+            <a key={l.href} href={l.href} className="text-accent">
+              {l.label} ↗
+            </a>
+          ))}
+        </div>
+      )}
 
       <div className={`mt-4 grid gap-4 ${phones.length ? "grid-cols-[1fr_auto]" : ""}`}>
       <dl className="grid h-fit grid-cols-[3.2rem_1fr] gap-x-3 gap-y-1.5 rounded-lg bg-surface-2 px-4 py-3">
@@ -197,8 +208,8 @@ export default function PrintPage() {
           백엔드부터 화면과 배포까지, 서비스를 <span className="font-semibold text-accent">끝까지</span> 만듭니다.
         </p>
         <p className="mt-1.5 text-muted">
-          Spring Boot와 FastAPI 백엔드를 중심으로, 웹과 앱 화면, 배포와 운영까지 직접 만들어 왔습니다. 지금은
-          출시를 앞둔 위치 기반 서비스 Keepsa와 졸업 전시 프로젝트 불앤베어를 개발하고 있습니다. 버그는 테스트로 먼저 재현하고, 원인을 고친 뒤 회귀 테스트를 남기는
+          Spring Boot와 FastAPI 백엔드를 중심으로, 웹과 앱 화면, 배포와 운영까지 직접 만들어 왔습니다. 최근에는
+          졸업 전시 프로젝트 불앤베어를 운영 서버까지 올려 제출했고, 출시를 앞둔 위치 기반 서비스 Keepsa를 개발하고 있습니다. 버그는 테스트로 먼저 재현하고, 원인을 고친 뒤 회귀 테스트를 남기는
           방식으로 일합니다.
         </p>
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1">

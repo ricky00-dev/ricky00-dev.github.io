@@ -33,8 +33,8 @@ export default function Home() {
             서비스를 <span className="text-accent">끝까지</span> 만듭니다.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Spring Boot와 FastAPI 백엔드를 중심으로, 웹과 앱 화면, 배포와 운영까지 직접 만들어 왔습니다. 지금은
-            출시를 앞둔 위치 기반 서비스 Keepsa와 졸업 전시 프로젝트 불앤베어를 개발하고 있습니다.
+            Spring Boot와 FastAPI 백엔드를 중심으로, 웹과 앱 화면, 배포와 운영까지 직접 만들어 왔습니다. 최근에는
+            졸업 전시 프로젝트 불앤베어를 운영 서버까지 올려 제출했고, 출시를 앞둔 위치 기반 서비스 Keepsa를 개발하고 있습니다.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3 text-sm font-medium">
             <Link href="/#projects" className="rounded-md bg-fg px-4 py-2.5 text-white transition hover:bg-fg/85">
@@ -46,7 +46,7 @@ export default function Home() {
             >
               GitHub ↗
             </a>
-            <span className="ml-1 text-sm text-faint">머지된 PR 129건 · Keepsa 52 · 불앤베어 47 · Union 30</span>
+            <span className="ml-1 text-sm text-faint">머지된 PR 152건 · Keepsa 52 · 불앤베어 70 · Union 30</span>
           </div>
         </div>
       </section>

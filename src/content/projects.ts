@@ -288,8 +288,13 @@ export const projects: Project[] = [
     contribution:
       "Spring API 전체(코드의 약 93%)와 웹(약 82%), 배포·CI·운영 스크립트, AI 워커 초기 초안과 Spring↔워커 API 계약 작성",
     outcome:
-      "머지된 PR **47건**, 통합 테스트 포함 API 테스트 **59개**, 같은 종목 동시 요청 **6건 → 토론 1건** 보장, EC2 배포 완료",
-    links: [],
+      "머지된 PR **70건**, API 테스트 **64개**, 운영 서버 동시 100명 부하 테스트 **p95 0.48초**, 졸업작품 제출과 EC2 운영",
+    links: [
+      { label: "시연 영상 (PC)", href: "https://youtu.be/FYpuZBcTEJk" },
+      { label: "시연 영상 (모바일)", href: "https://youtube.com/shorts/0l3WMyUk54w" },
+      { label: "저장소", href: "https://github.com/ricky00-dev/bull-and-bear" },
+      { label: "결과보고서 PDF", href: "https://github.com/ricky00-dev/bull-and-bear/blob/main/docs/submission/%EB%B6%88%EC%95%A4%EB%B2%A0%EC%96%B4_%EA%B2%B0%EA%B3%BC%EB%B3%B4%EA%B3%A0%EC%84%9C.pdf" },
+    ],
     coverPhones: ["/images/bnb/home.jpg", "/images/bnb/debate.jpg"],
     gallery: [
       { src: "/images/bnb/home.jpg", caption: "홈. 바로 읽을 수 있는 토론 목록과 종목 검색.", phone: true },
@@ -302,6 +307,7 @@ export const projects: Project[] = [
         nodes: [
           { name: "React 웹 (PWA)", note: "토론 시청 · 판정 · 퀴즈 · 성적표", mine: true },
           { name: "전시용 화면", note: "노트북 전체 화면", mine: true },
+          { name: "관리자 화면", note: "비용 · 실패 원인 · 캐시 적중률", mine: true },
         ],
       },
       {
@@ -332,19 +338,20 @@ export const projects: Project[] = [
         nodes: [
           { name: "EC2 · Docker Compose · Caddy", note: "HTTPS · 헬스 체크 · 백업", mine: true },
           { name: "GitHub Actions", note: "변경 폴더별 테스트", mine: true },
+          { name: "k6", note: "관람객 흐름 부하 테스트", mine: true },
         ],
       },
     ],
     tagline: "매수·매도 AI 에이전트의 토론을 보고 먼저 판정한 뒤, 실제 주가로 채점받는 서비스",
-    period: "2026.10 – 진행 중",
+    period: "2026.10 – 2026.11",
     team: "졸업 전시 · 4인",
     role: "Backend · Web · 배포",
-    stack: ["Java", "Spring Boot", "JPA", "PostgreSQL", "Flyway", "SSE", "Testcontainers", "React", "TypeScript", "FastAPI", "Docker", "AWS EC2"],
-    privateNote: "졸업 전시 팀 프로젝트라 저장소는 비공개입니다.",
+    stack: ["Java", "Spring Boot", "JPA", "PostgreSQL", "Flyway", "SSE", "Testcontainers", "React", "TypeScript", "FastAPI", "Docker", "AWS EC2", "k6"],
+    repo: "https://github.com/ricky00-dev/bull-and-bear",
     stats: [
-      { label: "Merged PRs", value: "47" },
-      { label: "API 테스트", value: "59개" },
-      { label: "Spring API 코드 비중", value: "93%" },
+      { label: "Merged PRs", value: "70" },
+      { label: "API 테스트", value: "64개" },
+      { label: "동시 100명 p95", value: "0.48s" },
     ],
     summary:
       "Python AI 워커가 만든 매수·매도 토론을 Spring 서버가 SSE로 중계하고, 사용자가 판정을 낸 뒤에만 AI 중재자의 판정을 공개합니다. 3·7거래일 뒤 코스피 대비 초과수익으로 사용자와 AI를 같은 규칙으로 채점합니다.",
@@ -362,6 +369,20 @@ export const projects: Project[] = [
         refs: "PR #2",
       },
       {
+        title: "전시 관람객 100명 동시 접속 대비",
+        tag: "Performance",
+        problem:
+          "전시장에서는 관람객이 QR로 한꺼번에 들어옵니다. 운영 서버는 2 vCPU EC2 한 대라, 몰렸을 때 버티는지 미리 확인해야 했습니다.",
+        solution: [
+          "k6로 실제 관람객 흐름(게스트 → 피드 → 검색 → 토론 재생 → 퀴즈 5문제 → 랭킹)과 전시장 화면 갱신을 스크립트로 만들었습니다.",
+          "운영 서버에 동시 30명·100명으로 약 4분씩 부하를 주고, 상태 코드뿐 아니라 응답 내용까지 검사했습니다.",
+          "LLM을 부르는 새 토론은 빼서 비용이 나가지 않게 하고, 끝난 뒤 테스트 계정과 퀴즈 기록을 정리하는 명령을 따로 두었습니다.",
+        ],
+        result:
+          "동시 100명에서 요청 **10,666건** 중 실패 1건, p95 **0.48초**, load average 최대 0.87이었습니다. 서버 전체가 6~7초 멈춘 순간이 있었는데 원인은 아직 확인하지 못했습니다.",
+        refs: "PR #97",
+      },
+      {
         title: "같은 데이터면 토론을 다시 돌리지 않기",
         tag: "Performance",
         problem:
@@ -374,6 +395,20 @@ export const projects: Project[] = [
         result: "같은 종목 동시 요청 **6건**이 토론 **1건**으로 합쳐지는 것을 테스트로 확인했습니다.",
         refs: "PR #7 · #8",
         diff: [{ label: "토론 재사용 기준", before: "(종목, 생성일 KST)", after: "(종목, 데이터 기준일)" }],
+      },
+      {
+        title: "퀴즈 정답이 응답으로 새지 않게",
+        tag: "Backend",
+        problem:
+          "타임머신 퀴즈는 종목과 날짜를 가린 과거 토론을 보여 줍니다. 그런데 화면에 보이지 않는 근거 원자료로 기사 제목, 링크, 기준일이 응답에 그대로 나가고 있었습니다.",
+        solution: [
+          "운영 DB에서 근거마다 붙은 원자료 필드를 확인하고, 퀴즈 응답에는 근거 칩 제목 하나만 남겼습니다. 그 제목 속 종목명·별칭·코드·금액도 가립니다.",
+          "'10월 15일 등락률'처럼 날짜가 드러나는 일봉 근거는 판정일 기준 거래일 수로 바꿔 보내고, 발언 속 날짜도 가립니다.",
+          "정답을 공개한 뒤와 일반 토론 화면은 원래대로 보여 줍니다.",
+        ],
+        result: "날짜 가리기와 거래일 변환을 단위 테스트(QuizHintsTest)로 확인했습니다.",
+        refs: "PR #91 · #92",
+        diff: [{ label: "퀴즈 일봉 근거 ID", before: "PX.DAY_20261015", after: "PX.DAY_D-3" }],
       },
       {
         title: "끊겨도 이어 보는 토론 중계",
@@ -416,7 +451,11 @@ export const projects: Project[] = [
       "저장된 토론을 LLM 호출 없이 다시 보는 타임머신 퀴즈 (PR #16)",
       "토론 없이 혼자 판단하는 AI와 비교하는 실험 조건과 AI 성적표 API (PR #23)",
       "카카오 로그인과 게스트 기록 병합 (PR #41)",
-      "과거 기준일 백테스트 실행기와 기준일을 무시하는 응답 감지 (PR #65)",
+      "과거 기준일 백테스트 실행기: 결과보고서 실험 표본(토론 85건) 수집, 워커가 기준일을 무시하면 비용을 쓰기 전에 중단 (PR #65)",
+      "운영 관리자 화면: 별도 관리자 토큰, 기간별 비용·1건 평균 비용, 모델별 캐시 적중률, 실패 원인, 토론 단계별 시간 (PR #78)",
+      "뉴스 근거를 담으면 판정 제출이 400으로 막히던 문제 수정 (PR #84)",
+      "대형주 30종목 밖 코스피 종목 시세가 코스닥 API 403으로 막히던 운영 장애 수정 (PR #82)",
+      "카카오 가입자가 게스트로 보이던 문제 수정과 닉네임 설정 (PR #69 · #70)",
       "헬스 체크 운영 감시, 백업·복구 스크립트 (PR #31)",
       "변경된 폴더만 테스트하는 GitHub Actions CI (PR #29)",
       "HTTPS 프록시 뒤에서 나던 CORS 403 수정 (PR #59)",
@@ -424,12 +463,12 @@ export const projects: Project[] = [
     ],
     retro: [
       {
-        title: "비교 실험 데이터를 아직 못 모았다",
-        body: "토론과 단일 AI의 적중률을 비교하는 성적표는 만들었지만, 새 토론 엔진의 실패가 잦아 정식 운용을 미뤘습니다. 토론 완주 시간도 아직 측정하지 못했습니다. 지금은 백테스트로 표본을 모으고 있습니다.",
+        title: "토론이 더 잘 맞힌다고 말할 수 없었다",
+        body: "백테스트로 토론 85건을 모아 비교했지만, 두 AI 모두 거의 항상 보류를 골랐고 7거래일 적중률 차이도 '항상 매도' 기준선과 오차 안이었습니다. 결과는 그대로 공개하고, AI 판정을 믿기보다 근거를 직접 판단하게 하는 서비스 방향의 근거로 삼았습니다.",
       },
       {
-        title: "비용 상한이 추정에 기대고 있다",
-        body: "하루 예산은 추정 비용으로 입장을 막는 장치라 실제 지출을 강제로 막지는 못합니다. 요청이 한꺼번에 몰리면 토론 1~2건만큼 넘을 수 있습니다. 워커 쪽 비용 장부와 프롬프트 캐싱은 아직 켜지 않았습니다.",
+        title: "부하 테스트에서 원인 모를 멈춤이 남았다",
+        body: "동시 100명에서 여러 API가 같은 순간 6~7초씩 멈췄습니다. 특정 API가 아니라 서버 전체가 멈춘 모양이라 JVM GC를 의심하고 있지만 원인은 아직 확인하지 못했습니다.",
       },
     ],
   },
