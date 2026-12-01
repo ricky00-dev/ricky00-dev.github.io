@@ -20,6 +20,7 @@ const stack = [
   { group: "Database", items: "PostgreSQL, Redis, Flyway" },
   { group: "Infra", items: "Docker, Nginx, Caddy, AWS EC2 · S3 · SQS, Google Cloud, GitHub Actions" },
   { group: "Realtime", items: "SSE, WebSocket, Redis Pub/Sub, FCM" },
+  { group: "Vision · Embedded", items: "OpenCV, YOLO, SAM2, PyTorch, Arduino" },
   { group: "Testing", items: "Pytest, JUnit, Testcontainers" },
 ];
 
@@ -32,11 +33,11 @@ const credentials = [
 const highlights = [
   { value: "1.2s → 178ms", label: "두 글자 검색 응답 (Keepsa 운영)" },
   { value: "TOTP 2FA", label: "운영 콘솔 2단계 인증 직접 구현" },
-  { value: "152건", label: "머지된 PR (Keepsa 52 · 불앤베어 70 · Union 30)" },
+  { value: "162건", label: "머지된 PR · 프로젝트 4개" },
 ];
 
 // How many cases get the full write-up; the rest are listed briefly.
-const FULL_CASES: Record<string, number> = { keepsa: 4, "bull-and-bear": 3, union: 3 };
+const FULL_CASES: Record<string, number> = { keepsa: 4, "bull-and-bear": 3, "mask-aligner": 3, union: 3 };
 
 function H2({ children }: { children: React.ReactNode }) {
   return <h2 className="mb-3 border-b border-line pb-1.5 text-[13pt] font-bold">{children}</h2>;
@@ -139,7 +140,7 @@ function ProjectSection({ p }: { p: Project }) {
         </figure>
       )}
 
-      <div className="mt-5">
+      <div className="mt-5 break-inside-avoid">
         <H2>구조와 담당 범위</H2>
         <ArchDiagram layers={p.architecture} compact />
       </div>
@@ -209,8 +210,7 @@ export default function PrintPage() {
         </p>
         <p className="mt-1.5 text-muted">
           Spring Boot와 FastAPI 백엔드를 중심으로, 웹과 앱 화면, 배포와 운영까지 직접 만들어 왔습니다. 최근에는
-          졸업 전시 프로젝트 불앤베어를 운영 서버까지 올려 제출했고, 출시를 앞둔 위치 기반 서비스 Keepsa를 개발하고 있습니다. 버그는 테스트로 먼저 재현하고, 원인을 고친 뒤 회귀 테스트를 남기는
-          방식으로 일합니다.
+          졸업 전시 프로젝트 불앤베어를 운영 서버까지 올려 학과 우수작으로 선정됐고, 출시를 앞둔 위치 기반 서비스 Keepsa를 개발하고 있습니다. 카메라와 모터로 웨이퍼를 정렬하는 반도체 장비 소프트웨어도 만들었습니다.
         </p>
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
           <a href="mailto:comicricky20@gmail.com" className="text-accent">
@@ -224,7 +224,7 @@ export default function PrintPage() {
           </a>
         </div>
 
-        <div className="mt-5 grid grid-cols-3 gap-3">
+        <div className="mt-4 grid grid-cols-3 gap-3">
           {highlights.map((h) => (
             <div key={h.label} className="rounded-lg border border-line p-3">
               <div className="text-[14pt] font-bold text-accent">{h.value}</div>
@@ -235,7 +235,7 @@ export default function PrintPage() {
 
         <div className="mt-4">
           <H2>프로젝트</H2>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {projects.map((p) => (
               <div key={p.slug} className="grid grid-cols-[6.5rem_1fr] gap-3">
                 <div>
@@ -244,7 +244,6 @@ export default function PrintPage() {
                 </div>
                 <div>
                   <div className="font-medium">{p.headline}</div>
-                  <div className="text-muted">{p.tagline}</div>
                   <div className="mt-0.5">
                     <Rich text={p.outcome} />
                   </div>
@@ -256,7 +255,7 @@ export default function PrintPage() {
 
         <div className="mt-4">
           <H2>기술</H2>
-          <dl className="grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-0.5">
+          <dl className="grid grid-cols-[7.5rem_1fr] gap-x-3 gap-y-0.5">
             {stack.map((s) => (
               <div key={s.group} className="contents">
                 <dt className="text-faint">{s.group}</dt>
@@ -269,7 +268,7 @@ export default function PrintPage() {
         <div className="mt-4 grid grid-cols-2 gap-8">
           <div>
             <H2>자격증 · 어학</H2>
-            <ul className="space-y-1">
+            <ul className="space-y-0.5">
               {credentials.map((c) => (
                 <li key={c.name} className="flex justify-between gap-3">
                   <span>

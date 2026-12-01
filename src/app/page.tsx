@@ -8,6 +8,7 @@ const stack = [
   { group: "Database", items: ["PostgreSQL", "Redis", "Flyway"] },
   { group: "Infra", items: ["Docker", "Nginx", "Caddy", "AWS EC2 · S3 · SQS", "Google Cloud", "GitHub Actions"] },
   { group: "Realtime", items: ["SSE", "WebSocket", "Redis Pub/Sub", "FCM"] },
+  { group: "Vision · Embedded", items: ["OpenCV", "YOLO", "SAM2", "PyTorch", "Arduino"] },
   { group: "Testing", items: ["Pytest", "JUnit", "Testcontainers"] },
 ];
 
@@ -34,7 +35,7 @@ export default function Home() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
             Spring Boot와 FastAPI 백엔드를 중심으로, 웹과 앱 화면, 배포와 운영까지 직접 만들어 왔습니다. 최근에는
-            졸업 전시 프로젝트 불앤베어를 운영 서버까지 올려 제출했고, 출시를 앞둔 위치 기반 서비스 Keepsa를 개발하고 있습니다.
+            졸업 전시 프로젝트 불앤베어를 운영 서버까지 올려 학과 우수작으로 선정됐고, 출시를 앞둔 위치 기반 서비스 Keepsa를 개발하고 있습니다. 카메라와 모터로 웨이퍼를 정렬하는 반도체 장비 소프트웨어도 만들었습니다.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3 text-sm font-medium">
             <Link href="/#projects" className="rounded-md bg-fg px-4 py-2.5 text-white transition hover:bg-fg/85">
@@ -46,7 +47,7 @@ export default function Home() {
             >
               GitHub ↗
             </a>
-            <span className="ml-1 text-sm text-faint">머지된 PR 152건 · Keepsa 52 · 불앤베어 70 · Union 30</span>
+            <span className="ml-1 text-sm text-faint">머지된 PR 162건 · Keepsa 52 · 불앤베어 70 · Mask Aligner 10 · Union 30</span>
           </div>
         </div>
       </section>
