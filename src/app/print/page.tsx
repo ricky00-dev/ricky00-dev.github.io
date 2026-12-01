@@ -33,7 +33,7 @@ const credentials = [
 const highlights = [
   { value: "1.2s → 178ms", label: "두 글자 검색 응답 (Keepsa 운영)" },
   { value: "TOTP 2FA", label: "운영 콘솔 2단계 인증 직접 구현" },
-  { value: "152건", label: "머지된 PR (Keepsa 52 · 불앤베어 70 · Union 30)" },
+  { value: "152건", label: "머지된 PR (Keepsa · 불앤베어 · Union)" },
 ];
 
 // How many cases get the full write-up; the rest are listed briefly.
@@ -233,7 +233,7 @@ export default function PrintPage() {
           ))}
         </div>
 
-        <div className="mt-4">
+        <div className="mt-3">
           <H2>프로젝트</H2>
           <div className="space-y-1.5">
             {projects.map((p) => (
@@ -253,7 +253,7 @@ export default function PrintPage() {
           </div>
         </div>
 
-        <div className="mt-4">
+        <div className="mt-3">
           <H2>기술</H2>
           <dl className="grid grid-cols-[7.5rem_1fr] gap-x-3 gap-y-0.5">
             {stack.map((s) => (
@@ -265,7 +265,7 @@ export default function PrintPage() {
           </dl>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-8">
+        <div className="mt-3 grid grid-cols-2 gap-8">
           <div>
             <H2>자격증 · 어학</H2>
             <ul className="space-y-0.5">
