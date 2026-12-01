@@ -33,7 +33,7 @@ const credentials = [
 const highlights = [
   { value: "1.2s → 178ms", label: "두 글자 검색 응답 (Keepsa 운영)" },
   { value: "TOTP 2FA", label: "운영 콘솔 2단계 인증 직접 구현" },
-  { value: "162건", label: "머지된 PR · 프로젝트 4개" },
+  { value: "152건", label: "머지된 PR (Keepsa 52 · 불앤베어 70 · Union 30)" },
 ];
 
 // How many cases get the full write-up; the rest are listed briefly.

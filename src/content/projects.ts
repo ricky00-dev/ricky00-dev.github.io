@@ -478,7 +478,7 @@ export const projects: Project[] = [
     category: "캡스톤 디자인 · 반도체 장비 SW",
     headline: "카메라로 재고 모터로 맞추는 웨이퍼 자동 정렬",
     contribution:
-      "서브픽셀 키 측정, θ·X·Y 폐루프 정렬과 키 2쌍 정렬, 실장비 프레임 YOLO 파인튜닝, Arduino 통합 펌웨어, 가상 장비 시뮬레이터, 운전 화면",
+      "SW 3인이 함께 개발: 서브픽셀 키 측정, θ·X·Y 폐루프 정렬과 키 2쌍 정렬, 실장비 프레임 YOLO 학습, Arduino 통합 펌웨어, 가상 장비 시뮬레이터, 운전 화면",
     outcome:
       "실장비 정렬 오차 **132px → 0.37px**, θ 포함 전체 정렬 **172px → 0.49px**(29.6초), 실장비 키 인식률 **27.4% → 97.7%**",
     links: [
@@ -503,15 +503,15 @@ export const projects: Project[] = [
           { name: "서브픽셀 측정", note: "모서리 직선 피팅 · 가림 영역 제외", mine: true },
           { name: "YOLO 파인튜닝", note: "실장비 프레임 자동 라벨링", mine: true },
           { name: "SAM2 연동", note: "YOLO 박스로 분할", mine: true },
-          { name: "규칙 기반 키 검출", note: "팀 기존 코드" },
+          { name: "규칙 기반 키 검출", note: "OpenCV", mine: true },
         ],
       },
       {
         label: "App",
         nodes: [
-          { name: "정밀 얼라인 앱", note: "팀 기존 v4 앱에 θ · 2쌍 정렬 추가", mine: true },
+          { name: "정밀 얼라인 앱", note: "정렬 상태 머신 · 웹 화면", mine: true },
           { name: "운전 화면 (HMI)", note: "연속 운전 상태 · 오차 과녁", mine: true },
-          { name: "통합 스테이션", note: "이송 · 프리얼라인 연속 운전 (팀원 담당)" },
+          { name: "통합 스테이션", note: "이송 · 프리얼라인 연속 운전", mine: true },
         ],
       },
       {
@@ -531,17 +531,17 @@ export const projects: Project[] = [
     ],
     tagline: "카메라로 마스크 키와 웨이퍼 키의 위치·각도를 재고, 그 차이를 모터 명령으로 바꿔 웨이퍼를 정렬하는 장비 소프트웨어",
     period: "2026.10 – 2026.11",
-    team: "Lab-Linked 캡스톤 · SW·HW 협업",
+    team: "Lab-Linked 캡스톤 · SW 3인 + HW팀",
     role: "Vision · 제어 SW · 펌웨어",
     stack: ["Python", "OpenCV", "NumPy", "YOLO", "SAM2", "PyTorch", "Arduino C++", "pySerial"],
     repo: "https://github.com/dku-signal/mask-aligner-vision",
     stats: [
       { label: "실장비 XY 정렬", value: "132 → 0.37px" },
       { label: "키 인식률", value: "97.7%" },
-      { label: "Merged PRs", value: "10" },
+      { label: "θ 포함 전체 정렬", value: "172 → 0.49px" },
     ],
     summary:
-      "팀의 기존 정렬 앱(웹 화면, 정렬 상태 머신, 규칙 기반 키 검출)을 이어받아, 측정 정밀도와 실제 장비 제어를 맡았습니다. θ를 먼저 맞추고 X·Y를 맞춘 뒤, 새 영상으로 다시 재서 기준 안에 들어올 때까지 반복합니다.",
+      "장비에 연결할 수 있는 노트북이 한 대뿐이라, SW 3명이 함께 코드를 짜고 바로 실장비에 올려 확인하며 만들었습니다. θ를 먼저 맞추고 X·Y를 맞춘 뒤, 새 영상으로 다시 재서 기준 안에 들어올 때까지 반복합니다.",
     cases: [
       {
         title: "정수 픽셀 측정을 서브픽셀로",

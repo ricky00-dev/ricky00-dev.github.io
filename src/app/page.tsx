@@ -47,7 +47,7 @@ export default function Home() {
             >
               GitHub ↗
             </a>
-            <span className="ml-1 text-sm text-faint">머지된 PR 162건 · Keepsa 52 · 불앤베어 70 · Mask Aligner 10 · Union 30</span>
+            <span className="ml-1 text-sm text-faint">머지된 PR 152건 · Keepsa 52 · 불앤베어 70 · Union 30</span>
           </div>
         </div>
       </section>
