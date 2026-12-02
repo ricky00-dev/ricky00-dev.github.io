@@ -288,8 +288,9 @@ export const projects: Project[] = [
     contribution:
       "Spring API 전체(코드의 약 93%)와 웹(약 82%), 배포·CI·운영 스크립트, AI 워커 초기 초안과 Spring↔워커 API 계약 작성",
     outcome:
-      "**학과 우수작** 선정, 머지된 PR **70건**, API 테스트 **64개**, 운영 서버 동시 100명 부하 테스트 **p95 0.48초**, 졸업작품 제출과 EC2 운영",
+      "**학과 우수작** 선정, 머지된 PR **76건**, API 테스트 **64개**, 운영 서버 동시 100명 부하 테스트 **p95 0.48초**, 졸업작품 제출과 EC2 운영",
     links: [
+      { label: "소개 페이지", href: "https://bullandbear-ten.vercel.app" },
       { label: "시연 영상 (PC)", href: "https://youtu.be/FYpuZBcTEJk" },
       { label: "시연 영상 (모바일)", href: "https://youtube.com/shorts/0l3WMyUk54w" },
       { label: "저장소", href: "https://github.com/ricky00-dev/bull-and-bear" },
@@ -346,10 +347,10 @@ export const projects: Project[] = [
     period: "2026.10 – 2026.11",
     team: "졸업 전시 · 4인",
     role: "Backend · Web · 배포",
-    stack: ["Java", "Spring Boot", "JPA", "PostgreSQL", "Flyway", "SSE", "Testcontainers", "React", "TypeScript", "FastAPI", "Docker", "AWS EC2", "k6"],
+    stack: ["Java", "Spring Boot", "JPA", "PostgreSQL", "Flyway", "SSE", "Testcontainers", "React", "TypeScript", "Next.js", "FastAPI", "Docker", "AWS EC2", "k6"],
     repo: "https://github.com/ricky00-dev/bull-and-bear",
     stats: [
-      { label: "Merged PRs", value: "70" },
+      { label: "Merged PRs", value: "76" },
       { label: "API 테스트", value: "64개" },
       { label: "동시 100명 p95", value: "0.48s" },
     ],
@@ -379,8 +380,27 @@ export const projects: Project[] = [
           "LLM을 부르는 새 토론은 빼서 비용이 나가지 않게 하고, 끝난 뒤 테스트 계정과 퀴즈 기록을 정리하는 명령을 따로 두었습니다.",
         ],
         result:
-          "동시 100명에서 요청 **10,666건** 중 실패 1건, p95 **0.48초**, load average 최대 0.87이었습니다. 서버 전체가 6~7초 멈춘 순간이 있었는데 원인은 아직 확인하지 못했습니다.",
+          "동시 100명에서 요청 **10,666건** 중 실패 1건, p95 **0.48초**, load average 최대 0.87이었습니다. 다만 서버 전체가 6~7초 멈춘 순간이 있어 따로 추적했습니다.",
         refs: "PR #97",
+      },
+      {
+        title: "서버가 멈춘 원인은 GC가 아니라 스왑이었다",
+        tag: "Infra",
+        problem:
+          "부하 테스트 중 특정 API가 아니라 서버 전체가 몇 초씩 멈췄습니다. DB만 쓰는 게스트 생성 API도 12초가 걸렸습니다. 처음에는 JVM GC를 의심했습니다.",
+        solution: [
+          "서버를 며칠 한가하게 둔 뒤 같은 부하를 주어 멈춤을 다시 재현하고(최대 39.9초, 실패 21건), 그동안 vmstat을 1초마다 기록했습니다.",
+          "느린 요청이 몰린 시각이 모두 스왑을 초당 10~20MB 다시 읽고 CPU의 약 45%가 디스크를 기다린 구간 바로 뒤라는 것을 맞춰 봤습니다. jstat으로 본 GC 시간은 Young GC 평균 7ms로, 수십 초 멈춤을 설명하지 못했습니다.",
+          "1.9GB 서버에 컨테이너 상한 합이 1.66GB라, 한가할 때 앱 메모리가 디스크로 밀려났다가 사람이 몰리면 한꺼번에 다시 읽느라 멈춘 것이었습니다.",
+          "API 컨테이너는 스왑을 못 쓰게 막고, 서버는 파일 캐시를 먼저 비우도록 바꿨습니다. 다음 측정을 위해 GC 로그도 켰습니다.",
+        ],
+        result:
+          "같은 테스트를 메모리가 올라온 상태에서 다시 돌리면 최대 응답 **39.9초 → 1.4초**, 실패 **21건 → 0건**. 고친 설정의 효과는 서버를 다시 며칠 쉬게 한 뒤 확인해야 합니다.",
+        refs: "PR #105",
+        diff: [
+          { label: "API 컨테이너 스왑", before: "허용", after: "금지 (memswap_limit 640m)" },
+          { label: "vm.swappiness", before: "60", after: "10" },
+        ],
       },
       {
         title: "같은 데이터면 토론을 다시 돌리지 않기",
@@ -452,6 +472,7 @@ export const projects: Project[] = [
       "토론 없이 혼자 판단하는 AI와 비교하는 실험 조건과 AI 성적표 API (PR #23)",
       "카카오 로그인과 게스트 기록 병합 (PR #41)",
       "과거 기준일 백테스트 실행기: 결과보고서 실험 표본(토론 85건) 수집, 워커가 기준일을 무시하면 비용을 쓰기 전에 중단 (PR #65)",
+      "서비스 소개 랜딩 페이지(Next.js, Vercel): 캐릭터에 반응하는 상승·하락 그래프, 실제 토론 장면 소개, 움직임 줄이기 설정 대응 (PR #100)",
       "운영 관리자 화면: 별도 관리자 토큰, 기간별 비용·1건 평균 비용, 모델별 캐시 적중률, 실패 원인, 토론 단계별 시간 (PR #78)",
       "뉴스 근거를 담으면 판정 제출이 400으로 막히던 문제 수정 (PR #84)",
       "대형주 30종목 밖 코스피 종목 시세가 코스닥 API 403으로 막히던 운영 장애 수정 (PR #82)",
@@ -467,8 +488,8 @@ export const projects: Project[] = [
         body: "백테스트로 토론 85건을 모아 비교했지만, 두 AI 모두 거의 항상 보류를 골랐고 7거래일 적중률 차이도 '항상 매도' 기준선과 오차 안이었습니다. 결과는 그대로 공개하고, AI 판정을 믿기보다 근거를 직접 판단하게 하는 서비스 방향의 근거로 삼았습니다.",
       },
       {
-        title: "부하 테스트에서 원인 모를 멈춤이 남았다",
-        body: "동시 100명에서 여러 API가 같은 순간 6~7초씩 멈췄습니다. 특정 API가 아니라 서버 전체가 멈춘 모양이라 JVM GC를 의심하고 있지만 원인은 아직 확인하지 못했습니다.",
+        title: "처음 의심한 원인이 틀렸다",
+        body: "서버 멈춤을 처음에는 GC 탓으로 짐작했지만, 재현하고 기록을 맞춰 보니 스왑이었습니다. 다만 인위적으로 메모리를 밀어내는 방법으로는 같은 멈춤이 재현되지 않아, 고친 설정의 효과는 아직 같은 조건에서 비교하지 못했습니다.",
       },
     ],
   },
