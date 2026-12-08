@@ -30,10 +30,20 @@ const credentials = [
   { name: "TOEIC Speaking IH (150)", issuer: "ETS", date: "2026.03" },
 ];
 
+const awards = [
+  {
+    name: "2026 캡스톤디자인(종합설계) 경진대회 은상",
+    issuer: "단국대학교 공학교육혁신센터",
+    project: "Mask Aligner",
+    date: "2026.12",
+  },
+  { name: "졸업작품 학과 우수작", issuer: "단국대학교 소프트웨어학과", project: "불앤베어", date: "2026.12" },
+];
+
 const highlights = [
   { value: "1.2s → 178ms", label: "두 글자 검색 응답 (Keepsa 운영)" },
   { value: "TOTP 2FA", label: "운영 콘솔 2단계 인증 직접 구현" },
-  { value: "158건", label: "머지된 PR (Keepsa · 불앤베어 · Union)" },
+  { value: "158건", label: "머지된 PR (세 프로젝트 합계)" },
 ];
 
 // How many cases get the full write-up; the rest are listed briefly.
@@ -210,7 +220,7 @@ export default function PrintPage() {
         </p>
         <p className="mt-1.5 text-muted">
           Spring Boot와 FastAPI 백엔드를 중심으로, 웹과 앱 화면, 배포와 운영까지 직접 만들어 왔습니다. 최근에는
-          졸업 전시 프로젝트 불앤베어를 운영 서버까지 올려 학과 우수작으로 선정됐고, 출시를 앞둔 위치 기반 서비스 Keepsa를 개발하고 있습니다. 카메라와 모터로 웨이퍼를 정렬하는 반도체 장비 소프트웨어도 만들었습니다.
+          졸업 전시 프로젝트 불앤베어를 운영 서버까지 올려 학과 우수작으로 선정됐고, 출시를 앞둔 위치 기반 서비스 Keepsa를 개발하고 있습니다. 카메라와 모터로 웨이퍼를 정렬하는 반도체 장비 소프트웨어로 캡스톤디자인 경진대회 은상을 받았습니다.
         </p>
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
           <a href="mailto:comicricky20@gmail.com" className="text-accent">
@@ -222,6 +232,7 @@ export default function PrintPage() {
           <a href={SITE} className="text-accent">
             ricky00-dev.github.io
           </a>
+          <span className="text-muted">단국대학교 소프트웨어학과</span>
         </div>
 
         <div className="mt-4 grid grid-cols-3 gap-3">
@@ -267,6 +278,22 @@ export default function PrintPage() {
 
         <div className="mt-3 grid grid-cols-2 gap-8">
           <div>
+            <H2>수상</H2>
+            <ul className="space-y-1">
+              {awards.map((a) => (
+                <li key={a.name}>
+                  <div className="flex justify-between gap-3">
+                    <span className="font-medium">{a.name}</span>
+                    <span className="font-mono text-[8.5pt] text-faint">{a.date}</span>
+                  </div>
+                  <div className="text-[8.5pt] text-faint">
+                    {a.project} · {a.issuer}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
             <H2>자격증 · 어학</H2>
             <ul className="space-y-0.5">
               {credentials.map((c) => (
@@ -278,10 +305,6 @@ export default function PrintPage() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div>
-            <H2>학력</H2>
-            <p>단국대학교 소프트웨어학과</p>
           </div>
         </div>
       </section>

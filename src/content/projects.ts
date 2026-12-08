@@ -496,12 +496,12 @@ export const projects: Project[] = [
   {
     slug: "mask-aligner",
     name: "Mask Aligner",
-    category: "캡스톤 디자인 · 반도체 장비 SW",
+    category: "캡스톤 디자인 · 경진대회 은상",
     headline: "카메라로 재고 모터로 맞추는 웨이퍼 자동 정렬",
     contribution:
       "SW 3인이 함께 개발: 서브픽셀 키 측정, θ·X·Y 폐루프 정렬과 키 2쌍 정렬, 실장비 프레임 YOLO 학습, Arduino 통합 펌웨어, 가상 장비 시뮬레이터, 운전 화면",
     outcome:
-      "실장비 정렬 오차 **132px → 0.37px**, θ 포함 전체 정렬 **172px → 0.49px**(29.6초), 실장비 키 인식률 **27.4% → 97.7%**",
+      "**캡스톤디자인 경진대회 은상**, 실장비 정렬 오차 **132px → 0.37px**, θ 포함 전체 정렬 **172px → 0.49px**(29.6초), 실장비 키 인식률 **27.4% → 97.7%**",
     links: [
       { label: "저장소", href: "https://github.com/dku-signal/mask-aligner-vision" },
       { label: "시연 영상 (36초)", href: "https://github.com/dku-signal/mask-aligner-vision/raw/main/docs/media/alignment-demo-v4.mp4" },
