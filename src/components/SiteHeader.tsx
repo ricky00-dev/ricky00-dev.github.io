@@ -7,7 +7,8 @@ import { useEffect, useState } from "react";
 const nav = [
   { id: "projects", label: "프로젝트" },
   { id: "stack", label: "기술" },
-  { id: "credentials", label: "자격증·어학" },
+  { id: "awards", label: "수상" },
+  { id: "credentials", label: "자격증" },
   { id: "contact", label: "연락처" },
 ];
 
