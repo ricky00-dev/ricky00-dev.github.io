@@ -283,12 +283,12 @@ export const projects: Project[] = [
   {
     slug: "bull-and-bear",
     name: "불앤베어",
-    category: "졸업 전시 · 학과 우수작",
+    category: "졸업 전시 · 캡스톤 페스티벌 장려상",
     headline: "AI 토론을 심판하는 모의투자 교육 서비스",
     contribution:
       "Spring API 전체(코드의 약 93%)와 웹(약 82%), 배포·CI·운영 스크립트, AI 워커 초기 초안과 Spring↔워커 API 계약 작성",
     outcome:
-      "**학과 우수작** 선정, 머지된 PR **76건**, API 테스트 **64개**, 운영 서버 동시 100명 부하 테스트 **p95 0.48초**, 졸업작품 제출과 EC2 운영",
+      "**캡스톤 페스티벌 장려상**, 머지된 PR **76건**, API 테스트 **64개**, 운영 서버 동시 100명 부하 테스트 **p95 0.48초**, 졸업작품 제출과 EC2 운영",
     links: [
       { label: "소개 페이지", href: "https://bullandbear-ten.vercel.app" },
       { label: "시연 영상 (PC)", href: "https://youtu.be/FYpuZBcTEJk" },

@@ -25,7 +25,7 @@ const awards = [
     project: "Mask Aligner",
     date: "2026.12",
   },
-  { name: "졸업작품 학과 우수작", issuer: "단국대학교 소프트웨어학과", project: "불앤베어", date: "2026.12" },
+  { name: "2026 캡스톤 페스티벌 장려상", issuer: "단국대학교 SW중심대학사업단", project: "불앤베어", date: "2026.11" },
 ];
 
 function SectionTitle({ title }: { title: string }) {
@@ -45,7 +45,7 @@ export default function Home() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
             Spring Boot와 FastAPI 백엔드를 중심으로, 웹과 앱 화면, 배포와 운영까지 직접 만들어 왔습니다. 최근에는
-            졸업 전시 프로젝트 불앤베어를 운영 서버까지 올려 학과 우수작으로 선정됐고, 출시를 앞둔 위치 기반 서비스 Keepsa를 개발하고 있습니다. 카메라와 모터로 웨이퍼를 정렬하는 반도체 장비 소프트웨어로 캡스톤디자인 경진대회 은상을 받았습니다.
+            졸업 전시 프로젝트 불앤베어를 운영 서버까지 올려 캡스톤 페스티벌 장려상을 받았고, 출시를 앞둔 위치 기반 서비스 Keepsa를 개발하고 있습니다. 카메라와 모터로 웨이퍼를 정렬하는 반도체 장비 소프트웨어로 캡스톤디자인 경진대회 은상을 받았습니다.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3 text-sm font-medium">
             <Link href="/#projects" className="rounded-md bg-fg px-4 py-2.5 text-white transition hover:bg-fg/85">
