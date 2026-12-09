@@ -345,7 +345,7 @@ export const projects: Project[] = [
     ],
     tagline: "매수·매도 AI 에이전트의 토론을 보고 먼저 판정한 뒤, 실제 주가로 채점받는 서비스",
     period: "2026.10 – 2026.11",
-    team: "졸업 전시 · 4인",
+    team: "졸업 전시 · 개발 2인",
     role: "Backend · Web · 배포",
     stack: ["Java", "Spring Boot", "JPA", "PostgreSQL", "Flyway", "SSE", "Testcontainers", "React", "TypeScript", "Next.js", "FastAPI", "Docker", "AWS EC2", "k6"],
     repo: "https://github.com/ricky00-dev/bull-and-bear",
