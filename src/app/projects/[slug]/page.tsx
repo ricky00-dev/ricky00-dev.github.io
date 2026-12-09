@@ -134,6 +134,20 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           {p.gallery && (
             <section>
               <Heading id="screens" title="화면" />
+              {p.video && (
+                <figure className="mt-6">
+                  <video
+                    src={p.video.src}
+                    poster={p.video.poster}
+                    controls
+                    muted
+                    playsInline
+                    preload="none"
+                    className="block w-full rounded-xl border border-line bg-black"
+                  />
+                  <figcaption className="mt-3 text-sm text-faint">{p.video.caption}</figcaption>
+                </figure>
+              )}
               <div className="mt-6">
                 <Gallery shots={p.gallery} />
               </div>

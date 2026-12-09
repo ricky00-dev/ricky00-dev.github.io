@@ -25,6 +25,7 @@ export type Project = {
   coverPhones?: string[];
   coverMetric?: { value: string; label: string };
   gallery?: Shot[];
+  video?: { src: string; poster: string; caption: string };
   architecture: Layer[];
   tagline: string;
   period: string;
@@ -504,9 +505,16 @@ export const projects: Project[] = [
       "**캡스톤디자인 경진대회 은상**, 실장비 정렬 오차 **132px → 0.37px**, θ 포함 전체 정렬 **172px → 0.49px**(29.6초), 실장비 키 인식률 **27.4% → 97.7%**",
     links: [
       { label: "저장소", href: "https://github.com/dku-signal/mask-aligner-vision" },
-      { label: "시연 영상 (36초)", href: "https://github.com/dku-signal/mask-aligner-vision/raw/main/docs/media/alignment-demo-v4.mp4" },
+      { label: "전체 공정 영상 (45초)", href: "https://ricky00-dev.github.io/videos/mask-aligner-process.mp4" },
+      { label: "정렬 시연 영상 (36초)", href: "https://github.com/dku-signal/mask-aligner-vision/raw/main/docs/media/alignment-demo-v4.mp4" },
     ],
     cover: "/images/mask/align-v4.jpg",
+    video: {
+      src: "/videos/mask-aligner-process.mp4",
+      poster: "/images/mask/process-poster.jpg",
+      caption:
+        "FOUP에서 웨이퍼를 꺼내 θ 회전과 정렬을 마치고 다음 웨이퍼를 넣기까지의 전체 공정(45초). 왼쪽은 웹 운전 화면, 오른쪽은 같은 시각에 찍은 실제 장비입니다.",
+    },
     gallery: [
       {
         src: "/images/mask/align-v4.jpg",
