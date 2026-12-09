@@ -22,6 +22,7 @@ export type Project = {
   outcome: string;
   links: { label: string; href: string }[];
   cover?: string;
+  coverVideo?: string;
   coverPhones?: string[];
   coverMetric?: { value: string; label: string };
   gallery?: Shot[];
@@ -509,6 +510,7 @@ export const projects: Project[] = [
       { label: "정렬 시연 영상 (36초)", href: "https://github.com/dku-signal/mask-aligner-vision/raw/main/docs/media/alignment-demo-v4.mp4" },
     ],
     cover: "/images/mask/align-v4.jpg",
+    coverVideo: "/videos/mask-aligner-cover.mp4",
     video: {
       src: "/videos/mask-aligner-process.mp4",
       poster: "/images/mask/process-poster.jpg",

@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Project } from "@/content/projects";
+import { CoverVideo } from "./CoverVideo";
 import { Phone } from "./Shots";
 
 export function ProjectCover({ p }: { p: Project }) {
@@ -13,6 +14,9 @@ export function ProjectCover({ p }: { p: Project }) {
         </div>
       </div>
     );
+  }
+  if (p.coverVideo && p.video) {
+    return <CoverVideo src={p.coverVideo} poster={p.video.poster} label={`${p.name} 시연 영상`} />;
   }
   if (p.cover) {
     return <img src={p.cover} alt={`${p.name} 화면`} className="h-full w-full object-cover object-top" />;
