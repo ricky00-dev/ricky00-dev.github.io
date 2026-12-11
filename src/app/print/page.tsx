@@ -8,7 +8,7 @@ import { projects, type Case, type Project } from "@/content/projects";
 
 // A4 print layout rendered to PDF by scripts/pdf.mjs. Not linked from the site.
 export const metadata: Metadata = {
-  title: "조성빈 · 백엔드 포트폴리오",
+  title: "조성빈 · 포트폴리오",
   robots: { index: false },
 };
 

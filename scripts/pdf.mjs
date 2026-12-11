@@ -7,7 +7,7 @@ import { chromium } from "playwright-core";
 
 const root = resolve("out");
 const outDir = resolve("pdf");
-const outFile = join(outDir, "조성빈_백엔드_포트폴리오.pdf");
+const outFile = join(outDir, "조성빈_포트폴리오.pdf");
 
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -47,7 +47,7 @@ try {
     displayHeaderFooter: true,
     headerTemplate: "<span></span>",
     footerTemplate: `<div style="width:100%;font-size:7.5pt;color:#8a8b90;padding:0 14mm;display:flex;justify-content:space-between;font-family:-apple-system,sans-serif">
-      <span>조성빈 · 백엔드 포트폴리오 · ricky00-dev.github.io</span>
+      <span>조성빈 · 포트폴리오 · ricky00-dev.github.io</span>
       <span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
   });
   console.log(`PDF written: ${outFile}`);
