@@ -21,11 +21,20 @@ const credentials = [
 const awards = [
   {
     name: "2026 캡스톤디자인(종합설계) 경진대회 은상",
-    issuer: "단국대학교 공학교육혁신센터",
+    issuer: "단국대학교 공과대학장 수여 · 공학교육혁신센터 주최",
     project: "Mask Aligner",
-    date: "2026.12",
+    slug: "mask-aligner",
+    date: "2026.12.03",
+    cert: "/awards/mask-aligner-capstone-silver.jpg",
   },
-  { name: "2026 캡스톤 페스티벌 장려상", issuer: "단국대학교 SW중심대학사업단", project: "불앤베어", date: "2026.11" },
+  {
+    name: "2026 캡스톤 페스티벌 장려상",
+    issuer: "SW중심대학사업단장 수여",
+    project: "불앤베어",
+    slug: "bull-and-bear",
+    date: "2026.11.27",
+    cert: "/awards/bull-and-bear-capstone-festival.pdf",
+  },
 ];
 
 function SectionTitle({ title }: { title: string }) {
@@ -87,6 +96,18 @@ export default function Home() {
                   </div>
                   <p className="mt-1 font-medium">{p.headline}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{p.tagline}</p>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-4">
+                    <span className="text-lg font-bold tracking-tight text-accent">{p.cardMetric.value}</span>
+                    <span className="text-sm text-muted">{p.cardMetric.label}</span>
+                    {p.cardAward && (
+                      <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900">
+                        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" />
+                        </svg>
+                        {p.cardAward}
+                      </span>
+                    )}
+                  </div>
                   <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-5 text-xs text-muted">
                     {p.stack.slice(0, 5).map((s) => (
                       <span key={s} className="flex items-center gap-1.5">
@@ -124,14 +145,22 @@ export default function Home() {
         <SectionTitle title="수상" />
         <ul className="mt-6 divide-y divide-line">
           {awards.map((a) => (
-            <li key={a.name} className="flex flex-wrap items-baseline justify-between gap-2 py-4">
+            <li key={a.name} className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 py-4">
               <div>
-                <span className="text-lg font-semibold">{a.name}</span>
-                <span className="ml-3 text-sm text-faint">
+                <div className="text-lg font-semibold">{a.name}</div>
+                <div className="mt-0.5 text-sm text-faint">
                   {a.project} · {a.issuer}
-                </span>
+                </div>
               </div>
-              <span className="text-sm text-faint">{a.date}</span>
+              <div className="flex items-center gap-4 text-sm">
+                <Link href={`/projects/${a.slug}/`} className="text-accent hover:underline">
+                  프로젝트 보기
+                </Link>
+                <a href={a.cert} target="_blank" rel="noreferrer" className="text-accent hover:underline">
+                  상장 보기 ↗
+                </a>
+                <span className="font-mono text-xs text-faint">{a.date}</span>
+              </div>
             </li>
           ))}
         </ul>

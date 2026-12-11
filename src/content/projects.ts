@@ -25,6 +25,8 @@ export type Project = {
   coverVideo?: string;
   coverPhones?: string[];
   coverMetric?: { value: string; label: string };
+  cardMetric: { value: string; label: string };
+  cardAward?: string;
   gallery?: Shot[];
   video?: { src: string; poster: string; caption: string };
   architecture: Layer[];
@@ -45,6 +47,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "keepsa",
+    cardMetric: { value: "1.2s → 178ms", label: "두 글자 검색 응답 (운영)" },
     name: "Keepsa",
     category: "서비스 개발·운영",
     headline: "검색 성능부터 운영 콘솔 보안까지",
@@ -284,6 +287,8 @@ export const projects: Project[] = [
   },
   {
     slug: "bull-and-bear",
+    cardMetric: { value: "p95 0.48s", label: "운영 서버 동시 100명 부하 테스트" },
+    cardAward: "캡스톤 페스티벌 장려상",
     name: "불앤베어",
     category: "졸업 전시 · 캡스톤 페스티벌 장려상",
     headline: "AI 토론을 심판하는 모의투자 교육 서비스",
@@ -497,6 +502,8 @@ export const projects: Project[] = [
   },
   {
     slug: "mask-aligner",
+    cardMetric: { value: "132px → 0.37px", label: "실장비 정렬 오차" },
+    cardAward: "캡스톤디자인 경진대회 은상",
     name: "Mask Aligner",
     category: "캡스톤 디자인 · 경진대회 은상",
     headline: "카메라로 재고 모터로 맞추는 웨이퍼 자동 정렬",
@@ -652,6 +659,7 @@ export const projects: Project[] = [
   },
   {
     slug: "union",
+    cardMetric: { value: "도메인 5개", label: "미니앱 · 알림 · 신고 · 대학 인증 · 사용자 담당" },
     name: "Union",
     category: "캡스톤 디자인",
     headline: "인증 기반부터 검색·알림·신고 도메인까지",

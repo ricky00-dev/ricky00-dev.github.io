@@ -33,11 +33,20 @@ const credentials = [
 const awards = [
   {
     name: "2026 캡스톤디자인(종합설계) 경진대회 은상",
-    issuer: "단국대학교 공학교육혁신센터",
+    issuer: "단국대학교 공과대학장 수여 · 공학교육혁신센터 주최",
     project: "Mask Aligner",
-    date: "2026.12",
+    slug: "mask-aligner",
+    date: "2026.12.03",
+    cert: "/awards/mask-aligner-capstone-silver.jpg",
   },
-  { name: "2026 캡스톤 페스티벌 장려상", issuer: "단국대학교 SW중심대학사업단", project: "불앤베어", date: "2026.11" },
+  {
+    name: "2026 캡스톤 페스티벌 장려상",
+    issuer: "SW중심대학사업단장 수여",
+    project: "불앤베어",
+    slug: "bull-and-bear",
+    date: "2026.11.27",
+    cert: "/awards/bull-and-bear-capstone-festival.pdf",
+  },
 ];
 
 const highlights = [
@@ -287,7 +296,7 @@ export default function PrintPage() {
                     <span className="font-mono text-[8.5pt] text-faint">{a.date}</span>
                   </div>
                   <div className="text-[8.5pt] text-faint">
-                    {a.project} · {a.issuer}
+                    {a.project} · {a.issuer.split(" · ")[0]} · <a href={`${SITE}${a.cert}`} className="text-accent">상장 보기</a>
                   </div>
                 </li>
               ))}
