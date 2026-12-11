@@ -218,6 +218,8 @@ export default function PrintPage() {
         body > header, body > footer { display: none !important; }
         html, body { background: white !important; }
         .print-doc { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        /* Blurred shadows turn into solid gray boxes in macOS Preview and Quick Look. */
+        .print-doc * { box-shadow: none !important; filter: none !important; }
         .break-before-page { break-before: page; }
       `}</style>
 
