@@ -54,7 +54,7 @@ export default function Home() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
             Spring Boot와 FastAPI 백엔드를 중심으로, 웹과 앱 화면, 배포와 운영까지 직접 만들어 왔습니다. 최근에는
-            졸업 전시 프로젝트 불앤베어를 운영 서버까지 올려 캡스톤 페스티벌 장려상을 받았고, 출시를 앞둔 위치 기반 서비스 Keepsa를 개발하고 있습니다. 카메라와 모터로 웨이퍼를 정렬하는 반도체 장비 소프트웨어로 캡스톤디자인 경진대회 은상을 받았습니다.
+            졸업 전시 프로젝트 불앤베어를 운영 서버까지 올려 캡스톤 페스티벌 장려상을 받았고, 위치 기반 서비스 Keepsa에 원년멤버로 합류해 백엔드를 맡고 있습니다. 웨이퍼를 정렬하는 반도체 장비 소프트웨어로는 캡스톤디자인 경진대회 은상을 받았습니다.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3 text-sm font-medium">
             <Link href="/#projects" className="rounded-md bg-fg px-4 py-2.5 text-white transition hover:bg-fg/85">
@@ -99,6 +99,11 @@ export default function Home() {
                   <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-4">
                     <span className="text-lg font-bold tracking-tight text-accent">{p.cardMetric.value}</span>
                     <span className="text-sm text-muted">{p.cardMetric.label}</span>
+                    {p.cardTag && (
+                      <span className="ml-auto rounded-full border border-line bg-surface-2 px-2.5 py-1 text-xs font-semibold">
+                        {p.cardTag}
+                      </span>
+                    )}
                     {p.cardAward && (
                       <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900">
                         <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

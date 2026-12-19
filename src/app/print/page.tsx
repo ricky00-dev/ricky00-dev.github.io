@@ -231,7 +231,7 @@ export default function PrintPage() {
         </p>
         <p className="mt-1.5 text-muted">
           Spring Boot와 FastAPI 백엔드를 중심으로, 웹과 앱 화면, 배포와 운영까지 직접 만들어 왔습니다. 최근에는
-          졸업 전시 프로젝트 불앤베어를 운영 서버까지 올려 캡스톤 페스티벌 장려상을 받았고, 출시를 앞둔 위치 기반 서비스 Keepsa를 개발하고 있습니다. 카메라와 모터로 웨이퍼를 정렬하는 반도체 장비 소프트웨어로 캡스톤디자인 경진대회 은상을 받았습니다.
+          졸업 전시 프로젝트 불앤베어를 운영 서버까지 올려 캡스톤 페스티벌 장려상을 받았고, 위치 기반 서비스 Keepsa에 원년멤버로 합류해 백엔드를 맡고 있습니다. 웨이퍼를 정렬하는 반도체 장비 소프트웨어로는 캡스톤디자인 경진대회 은상을 받았습니다.
         </p>
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
           <a href="mailto:comicricky20@gmail.com" className="text-accent">
@@ -295,7 +295,7 @@ export default function PrintPage() {
                 <li key={a.name}>
                   <div className="flex justify-between gap-3">
                     <span className="font-medium">{a.name}</span>
-                    <span className="font-mono text-[8.5pt] text-faint">{a.date}</span>
+                    <span className="font-mono text-[8.5pt] text-faint">{a.date.slice(0, 7)}</span>
                   </div>
                   <div className="text-[8.5pt] text-faint">
                     {a.project} · {a.issuer.split(" · ")[0]} · <a href={`${SITE}${a.cert}`} className="text-accent">상장 보기</a>
