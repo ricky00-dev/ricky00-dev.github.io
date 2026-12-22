@@ -208,7 +208,7 @@ export function DebateCase() {
         </p>
         <p className="mt-1.5 text-[8pt] text-faint">
           <span className="mr-1.5 font-semibold text-muted">조건</span>Spring Boot API와 PostgreSQL, 통합 테스트는 Testcontainers와 가짜
-          워커 기준입니다. 토론을 만드는 에이전트와 프롬프트, 발언 병렬 실행은 팀원이 만들었고, 저는 토론을 요청·저장·재사용·중계하고
+          워커 기준입니다. 운영에 쓴 토론 엔진(발언 병렬 실행 포함)은 팀원이 만들었고, 저는 토론을 요청·저장·재사용·중계하고
           비용을 세는 서버를 만들었습니다. 실측 비용 $0.51은 팀원이 잰 값이고, 제가 로컬에서 잰 1건은 $0.77, 약 4분이었습니다.
         </p>
       </div>
