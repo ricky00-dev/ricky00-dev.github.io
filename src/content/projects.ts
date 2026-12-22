@@ -312,7 +312,7 @@ export const projects: Project[] = [
     cardAward: "캡스톤 페스티벌 장려상",
     name: "불앤베어",
     category: "졸업 전시 · 캡스톤 페스티벌 장려상",
-    headline: "AI 토론을 심판하는 모의투자 교육 서비스",
+    headline: "AI 토론을 먼저 판정해 보는 주식 학습 서비스",
     contribution:
       "Spring API 전체(코드의 약 93%)와 웹(약 82%), 배포·CI·운영 스크립트, AI 워커 초기 초안과 Spring↔워커 API 계약 작성",
     outcome:
