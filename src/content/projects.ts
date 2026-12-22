@@ -112,7 +112,7 @@ export const projects: Project[] = [
     stack: ["FastAPI", "SQLAlchemy (async)", "PostgreSQL", "Redis", "Alembic", "Pytest", "FCM", "Flutter"],
     privateNote: "출시 준비 중인 팀 프로젝트라 저장소는 비공개입니다.",
     stats: [
-      { label: "Merged PRs", value: "52" },
+      { label: "전체를 읽는 검색 (평가 DB)", value: "39 → 2건" },
       { label: "두 글자 검색 (운영)", value: "1.2s → 178ms" },
       { label: "운영 콘솔 인증", value: "TOTP 2FA" },
     ],
@@ -297,7 +297,7 @@ export const projects: Project[] = [
     contribution:
       "Spring API 전체(코드의 약 93%)와 웹(약 82%), 배포·CI·운영 스크립트, AI 워커 초기 초안과 Spring↔워커 API 계약 작성",
     outcome:
-      "**캡스톤 페스티벌 장려상**, 머지된 PR **76건**, API 테스트 **64개**, 운영 서버 동시 100명 부하 테스트 **p95 0.48초**, 졸업작품 제출과 EC2 운영",
+      "**캡스톤 페스티벌 장려상**, API 테스트 **64개**, 운영 서버 동시 100명 부하 테스트 **p95 0.48초**, 졸업작품 제출과 EC2 운영",
     links: [
       { label: "소개 페이지", href: "https://bullandbear-ten.vercel.app" },
       { label: "시연 영상 (PC)", href: "https://youtu.be/FYpuZBcTEJk" },
@@ -359,7 +359,6 @@ export const projects: Project[] = [
     stack: ["Java", "Spring Boot", "JPA", "PostgreSQL", "Flyway", "SSE", "Testcontainers", "React", "TypeScript", "Next.js", "FastAPI", "Docker", "AWS EC2", "k6"],
     repo: "https://github.com/ricky00-dev/bull-and-bear",
     stats: [
-      { label: "Merged PRs", value: "76" },
       { label: "API 테스트", value: "64개" },
       { label: "동시 100명 p95", value: "0.48s" },
     ],
@@ -667,7 +666,7 @@ export const projects: Project[] = [
     headline: "인증 기반부터 검색·알림·신고 도메인까지",
     contribution:
       "JWT 인증 기반 구성, 미니앱·검색·알림·신고·사용자 도메인 API 설계와 구현",
-    outcome: "머지된 PR **30건**, 담당 도메인 **5개**(미니앱 · 알림 · 신고 · 대학 인증 · 사용자)",
+    outcome: "담당 도메인 **5개**(미니앱 · 알림 · 신고 · 대학 인증 · 사용자)",
     links: [
       { label: "백엔드 저장소", href: "https://github.com/dku-union/union-app-backend" },
       { label: "자모 검색 PR #25", href: "https://github.com/dku-union/union-app-backend/pull/25" },
@@ -721,7 +720,7 @@ export const projects: Project[] = [
     stack: ["Java", "Spring Boot", "Spring Security", "JPA", "PostgreSQL", "Redis", "FCM", "GCS"],
     repo: "https://github.com/dku-union/union-app-backend",
     stats: [
-      { label: "Merged PRs", value: "30" },
+      { label: "인증", value: "JWT · 401/403 분리" },
       { label: "Owned domains", value: "5" },
     ],
     summary:

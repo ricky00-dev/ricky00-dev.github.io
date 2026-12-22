@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "pdf": "next build && node scripts/pdf.mjs"
+    "pdf": "next build && node scripts/pdf.mjs",
+    "pdf:editions": "next build && node scripts/pdf.mjs print/backend 조성빈_포트폴리오_백엔드.pdf && node scripts/pdf.mjs print/security 조성빈_포트폴리오_인프라보안.pdf && node scripts/pdf.mjs print/equipment 조성빈_포트폴리오_장비.pdf",
+    "resume": "next build && node scripts/pdf.mjs resume 조성빈_이력서.pdf"
   },
   "dependencies": {
     "next": "16.3.6",

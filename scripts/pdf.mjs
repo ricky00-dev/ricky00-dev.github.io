@@ -7,7 +7,10 @@ import { chromium } from "playwright-core";
 
 const root = resolve("out");
 const outDir = resolve("pdf");
-const outFile = join(outDir, "조성빈_포트폴리오.pdf");
+// Usage: node scripts/pdf.mjs [route] [file name] [nocontact]. Defaults to the portfolio at /print/.
+// "nocontact" drops e-mail links, for application forms that forbid contact details.
+const [route = "print", fileName = "조성빈_포트폴리오.pdf", flag] = process.argv.slice(2);
+const outFile = join(outDir, fileName);
 
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -36,15 +39,18 @@ const { port } = server.address();
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage();
-  await page.goto(`http://localhost:${port}/print/`, { waitUntil: "networkidle" });
+  await page.goto(`http://localhost:${port}/${route}/`, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
+  if (flag === "nocontact") {
+    await page.evaluate(() => document.querySelectorAll('a[href^="mailto:"]').forEach((a) => a.remove()));
+  }
   mkdirSync(outDir, { recursive: true });
   await page.pdf({
     path: outFile,
     format: "A4",
     printBackground: true,
     preferCSSPageSize: true,
-    displayHeaderFooter: true,
+    displayHeaderFooter: route.startsWith("print"),
     headerTemplate: "<span></span>",
     footerTemplate: `<div style="width:100%;font-size:7.5pt;color:#8a8b90;padding:0 14mm;display:flex;justify-content:space-between;font-family:-apple-system,sans-serif">
       <span>조성빈 · 포트폴리오 · ricky00-dev.github.io</span>

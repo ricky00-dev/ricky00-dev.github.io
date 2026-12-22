@@ -67,7 +67,6 @@ export default function Home() {
             >
               GitHub ↗
             </a>
-            <span className="ml-1 text-sm text-faint">머지된 PR 158건 · Keepsa 52 · 불앤베어 76 · Union 30</span>
           </div>
         </div>
       </section>

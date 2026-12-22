@@ -53,7 +53,7 @@ const awards = [
 const highlights = [
   { value: "1.2s → 178ms", label: "두 글자 검색 응답 (Keepsa 운영)" },
   { value: "TOTP 2FA", label: "운영 콘솔 2단계 인증 직접 구현" },
-  { value: "158건", label: "머지된 PR (세 프로젝트 합계)" },
+  { value: "p95 0.48s", label: "운영 서버 동시 100명 부하 테스트 (불앤베어)" },
 ];
 
 // How many cases get the full write-up; the rest are listed briefly.
