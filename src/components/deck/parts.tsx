@@ -8,10 +8,25 @@ import { Bullets, Card, Panel, Slide } from "./kit";
 
 export const SITE = "https://ricky00-dev.github.io";
 
-export function Cover({ role, lead, intro, highlights }: { role: string; lead: [string, string, string]; intro: string; highlights: { value: string; label: string }[] }) {
+export type CoverShot = { src: string; phone?: boolean; caption: string; right?: boolean };
+
+export function Cover({ role, lead, intro, highlights, shots }: { role: string; lead: [string, string, string]; intro: string; highlights: { value: string; label: string }[]; shots: CoverShot[] }) {
   return (
     <section className="slide flex flex-col">
       <p className="text-[11pt] font-medium text-muted">{role}</p>
+      {/* What I built, shown before anything is said about it. */}
+      <div className="mt-8 flex items-end gap-4 rounded-2xl bg-surface-2 px-6 pt-6">
+        {shots.map((sh) =>
+          sh.phone ? (
+            <div key={sh.src} className="h-[58mm] w-[31mm] shrink-0 overflow-hidden">
+              <Phone src={sh.src} alt={sh.caption} className="w-full" />
+            </div>
+          ) : (
+            <img key={sh.src} src={sh.src} alt={sh.caption} className={`h-[58mm] min-w-0 flex-1 rounded-t-xl border border-b-0 border-line object-cover ${sh.right ? "object-right" : "object-left-top"}`} />
+          ),
+        )}
+      </div>
+      <p className="mt-2 text-[8pt] text-faint">{shots.map((sh) => sh.caption).join(" · ")}</p>
       <div className="flex-1" />
       <h1 className="text-[44pt] leading-none font-bold tracking-tight">조성빈</h1>
       <p className="mt-8 max-w-[150mm] text-[19pt] leading-[1.45] font-semibold tracking-tight">
@@ -26,7 +41,7 @@ export function Cover({ role, lead, intro, highlights }: { role: string; lead: [
         <a href={SITE} className="text-accent">ricky00-dev.github.io</a>
         <span className="text-muted">단국대학교 소프트웨어학과</span>
       </div>
-      <div className="flex-[1.4]" />
+      <div className="flex-1" />
       <div className="grid grid-cols-3 gap-3 border-t border-line pt-6">
         {highlights.map((h) => (
           <div key={h.label}>

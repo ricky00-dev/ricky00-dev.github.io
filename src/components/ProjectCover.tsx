@@ -7,9 +7,10 @@ export function ProjectCover({ p }: { p: Project }) {
   if (p.coverPhones) {
     return (
       <div className="grid-bg relative h-full w-full overflow-hidden bg-surface-2">
-        <div className="absolute right-0 -bottom-24 left-0 flex justify-center gap-4">
+        {/* Anchored to the top so a tall card is filled; the bottom of the phones is cut off by the card. */}
+        <div className="absolute inset-x-0 top-8 flex justify-center gap-4 lg:top-10">
           {p.coverPhones.map((src, i) => (
-            <Phone key={src} src={src} alt="" className={`w-32 sm:w-36 ${i === 1 ? "translate-y-8" : ""}`} />
+            <Phone key={src} src={src} alt="" className={`w-32 sm:w-36 lg:w-40 ${i === 1 ? "translate-y-8" : ""}`} />
           ))}
         </div>
       </div>

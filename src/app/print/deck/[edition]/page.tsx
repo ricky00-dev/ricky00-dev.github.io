@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { D, type Deck } from "@/components/deck";
 import { deckStyles } from "@/components/deck/kit";
-import { BriefProject, Closing, Contents, Cover, ProjectIntro, Summary, Strengths, Timeline, type ContentsGroup, type Strength } from "@/components/deck/parts";
+import { BriefProject, Closing, Contents, Cover, type CoverShot, ProjectIntro, Summary, Strengths, Timeline, type ContentsGroup, type Strength } from "@/components/deck/parts";
 import { getProject, type Project } from "@/content/projects";
 
 export const metadata: Metadata = { title: "조성빈 · 포트폴리오", robots: { index: false } };
@@ -34,6 +34,7 @@ type Edition = {
   lead: [string, string, string];
   intro: string;
   highlights: { value: string; label: string }[];
+  shots: CoverShot[];
   strengthsLead: string;
   strengths: Strength[];
   core: string;
@@ -70,6 +71,15 @@ const S = {
   },
 } satisfies Record<string, Strength>;
 
+const SHOT = {
+  keepsaMap: { src: "/images/keepsa/map.jpg", phone: true, caption: "Keepsa 지도 홈" },
+  keepsaSearch: { src: "/images/keepsa/search.jpg", phone: true, caption: "Keepsa 초성 검색" },
+  keepsaAdmin: { src: "/images/keepsa/admin-reports.jpg", caption: "Keepsa 운영 콘솔 신고 처리" },
+  bnbHome: { src: "/images/bnb/home.jpg", phone: true, caption: "불앤베어 홈" },
+  bnbDebate: { src: "/images/bnb/debate.jpg", phone: true, caption: "불앤베어 토론" },
+  mask: { src: "/images/mask/process-poster.jpg", caption: "Mask Aligner 운전 화면과 실제 장비", right: true },
+} satisfies Record<string, CoverShot>;
+
 const CORE = "Java · Spring Boot · Python · FastAPI · PostgreSQL · Redis · Docker · AWS";
 
 const editions: Edition[] = [
@@ -84,6 +94,7 @@ const editions: Edition[] = [
       { value: "p95 0.48s", label: "운영 서버 동시 100명 부하 테스트 (불앤베어)" },
       { value: "132px → 0.37px", label: "실장비 X·Y 정렬 오차 (Mask Aligner)" },
     ],
+    shots: [SHOT.keepsaMap, SHOT.bnbDebate, SHOT.mask],
     strengthsLead: "문제를 재현하고, 방법을 비교해 고른 뒤, 결과를 숫자로 남깁니다.",
     strengths: [S.compare, S.slow],
     core: CORE,
@@ -107,6 +118,7 @@ const editions: Edition[] = [
       { value: "1.2s → 178ms", label: "두 글자 검색 응답 (Keepsa 운영)" },
       { value: "6 → 1건", label: "같은 종목 동시 요청의 토론 생성 (불앤베어)" },
     ],
+    shots: [SHOT.bnbHome, SHOT.bnbDebate, SHOT.keepsaMap, SHOT.keepsaSearch],
     strengthsLead: "문제를 재현하고, 방법을 비교해 고른 뒤, 결과를 숫자로 남깁니다.",
     strengths: [S.compare, S.slow],
     core: CORE,
@@ -129,6 +141,7 @@ const editions: Edition[] = [
       { value: "p95 0.48s", label: "운영 서버 동시 100명 부하 테스트" },
       { value: "정보처리기사", label: "2026.12 취득 · SQLD 보유" },
     ],
+    shots: [SHOT.keepsaAdmin, SHOT.bnbHome],
     strengthsLead: "만든 서비스를 직접 운영하며, 막아야 할 것과 재야 할 것을 다뤘습니다.",
     strengths: [S.auth, S.operate],
     core: "Spring Security · JWT · TOTP · Docker · Nginx · Caddy · AWS EC2 · GitHub Actions",
@@ -150,6 +163,7 @@ const editions: Edition[] = [
       { value: "27.4% → 97.7%", label: "실장비 영상 키 인식률" },
       { value: "은상", label: "2026 캡스톤디자인 경진대회" },
     ],
+    shots: [SHOT.mask, SHOT.bnbDebate],
     strengthsLead: "재서 확인한 것만 됐다고 말합니다.",
     strengths: [S.measure, S.operate],
     core: "Python · OpenCV · YOLO · PyTorch · Arduino · 폐루프 제어",
@@ -209,7 +223,7 @@ export default async function Page({ params }: { params: Promise<{ edition: stri
   return (
     <div className="print-doc mx-auto bg-white text-fg">
       <style>{deckStyles}</style>
-      <Cover role={e.role} lead={e.lead} intro={e.intro} highlights={e.highlights} />
+      <Cover role={e.role} lead={e.lead} intro={e.intro} highlights={e.highlights} shots={e.shots} />
       <Strengths lead={e.strengthsLead} items={e.strengths} core={e.core} used={e.used} />
       <Contents groups={groups} />
       {e.timeline && (
