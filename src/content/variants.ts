@@ -199,6 +199,7 @@ export const FLAGSHIP_CASES = ["전시 관람객 100명 동시 접속 대비", "
 
 // Keepsa's long-form case, shown by SearchFlagship wherever an edition lists it.
 export const SEARCH_FLAGSHIP_CASE = "두 글자 검색어가 표 전체를 읽던 문제";
+export const VOICE_FLAGSHIP_CASE = "음성 리뷰 비동기 처리와 완료 알림";
 
 // Cases written for one edition only (the site lists them under "그 밖에 한 일").
 const extraCases: Record<string, PrintCase[]> = {
