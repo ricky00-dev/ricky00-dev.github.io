@@ -89,7 +89,7 @@ export function SearchFlagship() {
       <div className="break-inside-avoid">
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="text-[14pt] font-bold">두 글자 검색어가 가게 70만 곳을 통째로 읽던 문제</h3>
-          <span className="shrink-0 font-mono text-[8pt] text-faint">PR #102 · #107 · #109 – #112</span>
+          <span className="shrink-0 font-mono text-[8pt] text-faint">PR #102 · #107 · #109 – #112 · #118</span>
         </div>
         <div className="mt-2 flex items-center gap-4">
           <div className="border-r-2 border-fg pr-4">
@@ -193,6 +193,10 @@ export function SearchFlagship() {
               읽었습니다. 섞지 않게 고쳐 &apos;스벅&apos; 50~150ms → 15ms.
             </li>
             <li>
+              <span className="font-semibold">평가 세트의 빈칸.</span> 배포 직후 &apos;성수 술집&apos;에 빵집이 먼저 나왔습니다. 평가 DB에는
+              사용자가 등록한 장소가 없어 잡지 못한 경우였고, 원본 업종으로 판정하게 고쳤습니다.
+            </li>
+            <li>
               <span className="font-semibold">뺐다가 되돌린 것.</span> 느린 오타·줄임말 단계를 통째로 건너뛰자 &apos;백다방&apos; → 빽다방
               같은 정답을 잃었습니다. 이름에 그대로 나온 단어만 건너뛰게 좁혔습니다.
             </li>
@@ -236,8 +240,9 @@ export function SearchFlagship() {
         </p>
         <p className="mt-1.5 text-[8pt] text-faint">
           <span className="mr-1.5 font-semibold text-muted">조건</span>운영 서버 한 대(EC2 t3.small), 공공데이터 가게 70만 곳. 블록 수는 로컬
-          평가 DB에서 같은 코드로 인덱스만 켜고 꺼서 비교했고, 운영 시간은 실행 계획(캐시를 데운 뒤)과 서버 로그 기준입니다. 기존
-          &apos;근처부터 찾기&apos;는 팀원이 넣은 방식이며, 1위 정답 수의 개선은 함께 넣은 검색어 이해 기능의 효과입니다.
+          평가 DB에서 같은 코드로 인덱스만 켜고 꺼서 비교했고, 운영 시간은 실행 계획(캐시를 데운 뒤)과 서버 로그 기준입니다. 검색
+          엔진 본체와 평가 세트, 기존 &apos;근처부터 찾기&apos;는 팀원이 만든 것이고, 저는 그 위에 두 글자·초성·자동완성 인덱스와 검색어
+          이해 기능을 더했습니다. 1위 정답 수의 개선은 검색어 이해 기능의 효과입니다.
         </p>
       </div>
     </div>
