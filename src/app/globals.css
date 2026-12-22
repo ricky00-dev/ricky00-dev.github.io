@@ -10,6 +10,8 @@
   --faint: #8a8b90;
   --accent: #1a7f37;
   --accent-soft: #e6f4ea;
+  --info: #1d4ed8;
+  --info-soft: #e8effd;
   --add-bg: #dafbe1;
   --add-fg: #116329;
   --del-bg: #ffebe9;
@@ -26,6 +28,8 @@
   --color-faint: var(--faint);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
   --color-add-bg: var(--add-bg);
   --color-add-fg: var(--add-fg);
   --color-del-bg: var(--del-bg);
@@ -84,4 +88,32 @@ body {
 }
 .deck-web .slide + .slide {
   margin-top: 5mm;
+}
+
+/* Folding: only the first slide of a case is shown until its checkbox is ticked. */
+.deck-toggle:not(:checked) ~ .deck-slides > .slide:nth-of-type(n + 2) {
+  display: none;
+}
+.deck-more {
+  display: block;
+  margin-top: 4mm;
+  padding: 3.2mm;
+  text-align: center;
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: var(--accent);
+  border: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 0.9rem;
+  cursor: pointer;
+}
+.deck-more:hover {
+  background: var(--accent-soft);
+}
+.deck-toggle:not(:checked) ~ .deck-more .when-open,
+.deck-toggle:checked ~ .deck-more .when-closed {
+  display: none;
+}
+.deck-toggle:focus-visible ~ .deck-more {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

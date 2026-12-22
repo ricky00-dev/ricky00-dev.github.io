@@ -38,6 +38,30 @@ const awards = [
   },
 ];
 
+// What I did myself in each project, three lines. Facts are from projects.ts and the long-form cases.
+const DID: Record<string, { k: string; v: string }[]> = {
+  keepsa: [
+    { k: "검색", v: "두 글자·초성·자동완성 인덱스, 검색어 이해" },
+    { k: "음성 리뷰", v: "접수와 처리 분리, 완료 알림(WebSocket · 푸시)" },
+    { k: "운영 콘솔", v: "TOTP 2단계 인증, 권한 분리, 모더레이션" },
+  ],
+  "bull-and-bear": [
+    { k: "서비스 설계", v: "토론 형식, 판정·채점 규칙, 서버 구조와 계약" },
+    { k: "서버", v: "Spring API, SSE 중계, 판정 봉인, 토론 재사용, 비용 상한" },
+    { k: "운영", v: "EC2 배포, 동시 100명 부하 테스트, 멈춤 원인 추적" },
+  ],
+  "mask-aligner": [
+    { k: "측정", v: "마스크 키·웨이퍼 키 서브픽셀 측정" },
+    { k: "제어", v: "θ·X·Y 폐루프 정렬, 키 두 쌍 정렬" },
+    { k: "학습", v: "실장비 프레임으로 YOLO 다시 학습 (SW 3인이 함께 개발)" },
+  ],
+  union: [
+    { k: "인증", v: "JWT 인증 기반과 Auth 도메인" },
+    { k: "검색", v: "한글 자모 분해 검색, Redis 인기 검색어" },
+    { k: "알림", v: "FCM 푸시와 인박스 알림" },
+  ],
+};
+
 function SectionTitle({ title }: { title: string }) {
   return <h2 className="border-b border-line pb-3 text-2xl font-bold tracking-tight">{title}</h2>;
 }
@@ -85,54 +109,67 @@ export default function Home() {
 
       <section id="projects" className="scroll-mt-16 pt-10">
         <SectionTitle title="프로젝트" />
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 space-y-6">
           {projects.map((p) => {
+            const mine = DID[p.slug] ?? [];
             return (
               <Link
                 key={p.slug}
                 href={`/projects/${p.slug}/`}
-                className="card group flex flex-col overflow-hidden transition hover:border-fg/30 hover:shadow-lg hover:shadow-stone-300/40"
+                className="card group grid overflow-hidden transition hover:border-fg/30 hover:shadow-lg hover:shadow-stone-300/40 lg:grid-cols-[24rem_1fr]"
               >
-                <div className="h-52 overflow-hidden border-b border-line">
+                <div className="h-56 overflow-hidden border-b border-line lg:h-full lg:min-h-72 lg:border-r lg:border-b-0">
                   <ProjectCover p={p} />
                 </div>
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-                      <span className="group-hover:text-accent">{p.name}</span>
-                      <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-normal tracking-normal text-faint">
-                        {p.privateNote ? "비공개 저장소" : "공개 저장소"}
-                      </span>
-                    </h3>
-                    <span className="font-mono text-xs text-faint">{p.period}</span>
+                <div className="flex flex-col p-6 sm:p-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs text-faint">
+                    <span>{p.team}</span>
+                    <span className="font-mono">{p.period}</span>
                   </div>
-                  <p className="mt-1 font-medium">{p.headline}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{p.tagline}</p>
-                  <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-4">
-                    <span className="text-lg font-bold tracking-tight text-accent">{p.cardMetric.value}</span>
-                    <span className="text-sm text-muted">{p.cardMetric.label}</span>
-                    {p.cardTag && (
-                      <span className="ml-auto rounded-full border border-line bg-surface-2 px-2.5 py-1 text-xs font-semibold">
-                        {p.cardTag}
-                      </span>
-                    )}
-                    {p.cardAward && (
-                      <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900">
-                        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" />
-                        </svg>
-                        {p.cardAward}
-                      </span>
-                    )}
-                  </div>
-                  <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-5 text-xs text-muted">
-                    {p.stack.slice(0, 5).map((s) => (
-                      <span key={s} className="flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-fg/25" />
-                        {s}
-                      </span>
-                    ))}
-                  </div>
+                  <h3 className="mt-2 text-3xl font-bold tracking-tight group-hover:text-accent">{p.name}</h3>
+                  <p className="mt-2 text-lg leading-snug text-muted">{p.headline}</p>
+
+                  {p.cardAward && (
+                    <p className="mt-4 inline-flex w-fit items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-sm font-semibold text-amber-900">
+                      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" />
+                      </svg>
+                      {p.cardAward}
+                    </p>
+                  )}
+
+                  <dl className="mt-5 divide-y divide-line border-y border-line text-[15px]">
+                    <div className="grid grid-cols-[5rem_1fr] gap-3 py-3">
+                      <dt className="text-sm font-semibold">직접 담당</dt>
+                      <dd className="space-y-1.5">
+                        {mine.map((m) => (
+                          <p key={m.k} className="flex gap-3">
+                            <span className="w-20 shrink-0 font-semibold">{m.k}</span>
+                            <span className="text-muted">{m.v}</span>
+                          </p>
+                        ))}
+                      </dd>
+                    </div>
+                    <div className="grid grid-cols-[5rem_1fr] items-baseline gap-3 py-3">
+                      <dt className="text-sm font-semibold">결과</dt>
+                      <dd>
+                        <span className="text-xl font-bold tracking-tight text-accent">{p.cardMetric.value}</span>
+                        <span className="ml-2 text-sm text-muted">{p.cardMetric.label}</span>
+                      </dd>
+                    </div>
+                    <div className="grid grid-cols-[5rem_1fr] items-center gap-3 py-3">
+                      <dt className="text-sm font-semibold">기술</dt>
+                      <dd className="flex flex-wrap gap-1.5">
+                        {p.stack.slice(0, 6).map((t) => (
+                          <span key={t} className="rounded-md bg-surface-2 px-2 py-0.5 text-xs text-muted">
+                            {t}
+                          </span>
+                        ))}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <p className="mt-5 text-sm font-semibold text-accent">프로젝트 읽기 →</p>
                 </div>
               </Link>
             );

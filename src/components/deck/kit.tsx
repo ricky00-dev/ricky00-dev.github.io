@@ -2,20 +2,27 @@
 // Sizes are in print units; the page that hosts these sets `.slide { break-after: page }`.
 import type { ReactNode } from "react";
 
-/** One A4 page: small case label + big title, a short lead, the body, and a one-line conclusion bar. */
+/**
+ * One A4 page: small case label + big title, a short lead, the body, and a conclusion bar.
+ * `hero` puts one big number top-left next to the lead. `results` turns the bar into a row of numbers.
+ */
 export function Slide({
   kicker,
   title,
   lead,
+  hero,
   children,
   closing,
+  results,
   cond,
 }: {
   kicker: string;
   title: string;
   lead?: ReactNode;
+  hero?: { value: string; label: string; before?: string };
   children: ReactNode;
   closing?: string;
+  results?: { value: string; label: string }[];
   cond?: ReactNode;
 }) {
   return (
@@ -24,9 +31,34 @@ export function Slide({
         <span className="shrink-0 text-[10pt] text-faint">{kicker}</span>
         <h2 className="text-[20pt] leading-tight font-bold tracking-tight">{title}</h2>
       </div>
-      {lead && <p className="mt-4 max-w-[158mm] text-[11pt] leading-[1.7] text-muted">{lead}</p>}
+      {hero ? (
+        <div className="mt-5 flex items-stretch gap-5">
+          <div className="shrink-0">
+            {hero.before && <div className="font-mono text-[9.5pt] text-faint line-through decoration-faint/60">{hero.before}</div>}
+            <div className="text-[30pt] leading-none font-bold tracking-tight whitespace-nowrap">{hero.value}</div>
+            <div className="mt-1.5 text-[8.5pt] text-faint">{hero.label}</div>
+          </div>
+          {lead && <p className="self-center border-l-2 border-fg pl-5 text-[11pt] leading-[1.7] text-muted">{lead}</p>}
+        </div>
+      ) : (
+        lead && <p className="mt-4 max-w-[158mm] text-[11pt] leading-[1.7] text-muted">{lead}</p>
+      )}
       <div className="mt-7 flex-1 space-y-5">{children}</div>
-      {closing && <p className="mt-6 rounded-xl bg-fg px-5 py-4 text-[11pt] font-semibold text-white">{closing}</p>}
+      {results ? (
+        <div className="mt-6 rounded-xl bg-fg px-5 py-4 text-white">
+          <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${results.length}, minmax(0, 1fr))` }}>
+            {results.map((r) => (
+              <div key={r.label}>
+                <div className="text-[17pt] leading-tight font-bold tracking-tight">{r.value}</div>
+                <div className="mt-1 text-[8.5pt] leading-[1.45] text-white/65">{r.label}</div>
+              </div>
+            ))}
+          </div>
+          {closing && <p className="mt-3.5 border-t border-white/15 pt-3 text-[10pt] font-medium text-white/90">{closing}</p>}
+        </div>
+      ) : (
+        closing && <p className="mt-6 rounded-xl bg-fg px-5 py-4 text-[11pt] font-semibold text-white">{closing}</p>
+      )}
       {cond && (
         <p className="mt-2.5 text-[8pt] leading-[1.6] text-faint">
           <span className="mr-1.5 font-semibold text-muted">조건</span>
@@ -57,15 +89,17 @@ export function Card({ title, children }: { title: string; children: ReactNode }
   );
 }
 
-export type Tone = "plain" | "dark" | "mine" | "other";
+export type Tone = "plain" | "dark" | "mine" | "other" | "bad" | "info";
 
-/** A box in a diagram. mine = built by me (green), other = teammate's (dashed), dark = the point of the page. */
+/** A box in a diagram. mine = built by me (green), other = teammate's (dashed), dark = the point of the page, bad = the problem state (red), info = a neutral highlight (blue). */
 export function Node({ name, note, tone = "plain" }: { name: string; note?: ReactNode; tone?: Tone }) {
   const cls = {
     plain: "bg-white border border-line",
     dark: "bg-fg text-white border border-fg",
     mine: "bg-accent-soft border border-accent/50",
     other: "bg-white border border-dashed border-line",
+    bad: "bg-del-bg border border-del-fg/25",
+    info: "bg-info-soft border border-info/40",
   }[tone];
   return (
     <div className={`rounded-lg px-3.5 py-3 ${cls}`}>
@@ -138,9 +172,66 @@ export function Compare({
           <span className="self-center font-semibold">{r.criterion}</span>
           {r.cells.map((t, i) => (
             <div key={i} className={`rounded-lg bg-white px-2.5 py-2 ${i === chosen ? "border-2 border-fg" : "border border-line"}`}>
-              {t}
+              <Mark text={t} />
             </div>
           ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Colors a leading ✓ green and a leading ✕ red. */
+function Mark({ text }: { text: string }) {
+  const c = text[0];
+  if (c !== "✓" && c !== "✕") return <>{text}</>;
+  return (
+    <>
+      <span className={`mr-0.5 font-bold ${c === "✓" ? "text-accent" : "text-del-fg"}`}>{c}</span>
+      {text.slice(1)}
+    </>
+  );
+}
+
+/**
+ * Horizontal bars for comparing a few measured values. `value` sets the length, `display` is the text shown.
+ * tone: bad = the problem (red), good = the result (green), plain = gray.
+ */
+export function Bars({ items, unit }: { items: { label: string; value: number; display: string; note?: string; tone?: "bad" | "good" | "plain" }[]; unit?: string }) {
+  const max = Math.max(...items.map((i) => i.value));
+  return (
+    <div className="space-y-2.5">
+      {items.map((it) => (
+        <div key={it.label} className="grid grid-cols-[34mm_1fr] items-center gap-3 text-[9.5pt]">
+          <span className="leading-[1.35] font-semibold">{it.label}</span>
+          <div className="flex items-center gap-2.5">
+            <div
+              className={`h-[7mm] rounded-md ${{ bad: "bg-del-fg/75", good: "bg-accent", plain: "bg-fg/25" }[it.tone ?? "plain"]}`}
+              style={{ width: `${Math.max(1.5, (it.value / max) * 78)}%` }}
+            />
+            <span className="font-mono text-[10pt] font-semibold whitespace-nowrap">{it.display}</span>
+            {it.note && <span className="text-[8.5pt] text-faint">{it.note}</span>}
+          </div>
+        </div>
+      ))}
+      {unit && <p className="text-[8pt] text-faint">{unit}</p>}
+    </div>
+  );
+}
+
+/** A time line: dots on a rule with a date, a title and a short note under each. `point` marks the turning step. */
+export function Steps({ items }: { items: { when: string; title: string; note?: string; point?: boolean }[] }) {
+  return (
+    <div className="grid" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
+      {items.map((it, i) => (
+        <div key={it.when + it.title} className="relative pr-3">
+          <div className="flex items-center">
+            <span className={`h-[3.2mm] w-[3.2mm] shrink-0 rounded-full ${it.point ? "bg-accent" : "border-2 border-fg bg-white"}`} />
+            {i < items.length - 1 && <span className="h-[1.5px] flex-1 bg-line" />}
+          </div>
+          <div className="mt-2 font-mono text-[8.5pt] text-accent">{it.when}</div>
+          <div className="mt-0.5 text-[10pt] leading-[1.35] font-semibold">{it.title}</div>
+          {it.note && <div className="mt-1 text-[8.5pt] leading-[1.45] text-muted">{it.note}</div>}
         </div>
       ))}
     </div>

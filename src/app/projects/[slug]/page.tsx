@@ -179,7 +179,17 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                     <h2 className="text-xl font-bold tracking-tight">{d.name}</h2>
                     <span className="text-sm text-muted">{d.note}</span>
                   </div>
-                  <div className="deck-web mt-6">{d.pages}</div>
+                  {/* The first slide is shown; a checkbox (no script) unfolds the rest. */}
+                  <div className="deck-web mt-6">
+                    <input type="checkbox" id={`deck-more-${i + 1}`} className="deck-toggle sr-only" />
+                    <div className="deck-slides">{d.pages}</div>
+                    {d.count > 1 && (
+                      <label htmlFor={`deck-more-${i + 1}`} className="deck-more">
+                        <span className="when-closed">나머지 {d.count - 1}장 펼치기 ↓</span>
+                        <span className="when-open">접기 ↑</span>
+                      </label>
+                    )}
+                  </div>
                 </div>
               ))}
             </section>
