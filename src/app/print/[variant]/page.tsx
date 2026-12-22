@@ -6,10 +6,8 @@ import { Diff } from "@/components/Diff";
 import { Rich } from "@/components/Rich";
 import { Phone } from "@/components/Shots";
 import type { Project } from "@/content/projects";
-import { FLAGSHIP_CASES, SEARCH_FLAGSHIP_CASE, VOICE_FLAGSHIP_CASE, getVariant, resolve, variants, ways, type Options, type PrintCase } from "@/content/variants";
-import { Flagship } from "./Flagship";
-import { SearchFlagship } from "./SearchFlagship";
-import { VoiceFlagship } from "./VoiceFlagship";
+import { getVariant, resolve, variants, ways, type Options, type PrintCase } from "@/content/variants";
+import { pickLongforms } from "@/components/longform";
 
 // Job-specific A4 editions of the portfolio, rendered to PDF by scripts/pdf.mjs. Not linked from the site.
 export const metadata: Metadata = {
@@ -173,14 +171,9 @@ function ProjectSection({ p, cases, rest, lead }: { p: Project; cases: PrintCase
   // Demo, report and live links; the repo is already in the header and PRs are cited inline.
   const extra = p.links.filter((l) => l.href !== p.repo && !l.label.includes("PR"));
   const shown = rest.slice(0, REST_LIMIT);
-  // When an edition lists both halves of the load-test story, tell it once at length instead.
-  const flagship = FLAGSHIP_CASES.every((t) => cases.some((c) => c.title === t));
-  const searchFlagship = cases.some((c) => c.title === SEARCH_FLAGSHIP_CASE);
-  const voiceFlagship = cases.some((c) => c.title === VOICE_FLAGSHIP_CASE);
-  const blocks = cases.filter(
-    (c) => !(flagship && FLAGSHIP_CASES.includes(c.title)) && !(searchFlagship && c.title === SEARCH_FLAGSHIP_CASE) &&
-      !(voiceFlagship && c.title === VOICE_FLAGSHIP_CASE),
-  );
+  // Cases that have a long form are told once at length instead of as short blocks.
+  const { picked, covered } = pickLongforms(cases.map((c) => c.title));
+  const blocks = cases.filter((c) => !covered.has(c.title));
 
   return (
     <section className="break-before-page">
@@ -240,25 +233,12 @@ function ProjectSection({ p, cases, rest, lead }: { p: Project; cases: PrintCase
         <ArchDiagram layers={p.architecture} compact />
       </div>
 
-      {flagship && (
-        <div className="mt-6">
-          <H2>대표 사례</H2>
-          <Flagship />
+      {picked.map((l, i) => (
+        <div key={l.titles[0]} className={i === 0 ? "mt-6" : "mt-6 break-before-page"}>
+          {i === 0 && <H2>대표 사례</H2>}
+          <l.Component />
         </div>
-      )}
-
-      {searchFlagship && (
-        <div className="mt-6">
-          <H2>대표 사례</H2>
-          <SearchFlagship />
-        </div>
-      )}
-
-      {voiceFlagship && (
-        <div className="mt-6 break-before-page">
-          <VoiceFlagship />
-        </div>
-      )}
+      ))}
 
       <div className="mt-6 space-y-3">
         {blocks.map((c, i) => (

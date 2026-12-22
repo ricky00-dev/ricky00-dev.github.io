@@ -63,3 +63,11 @@ body {
   background-image: radial-gradient(color-mix(in srgb, var(--fg) 12%, transparent) 1px, transparent 1px);
   background-size: 22px 22px;
 }
+
+/* Long-form cases are laid out in print units (A4 width) and scaled up on the site.
+   They are shown from the lg breakpoint; narrower screens get the short write-up. */
+.longform {
+  font-size: 9.5pt;
+  line-height: 1.6;
+  zoom: 1.18;
+}

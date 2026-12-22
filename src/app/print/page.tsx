@@ -4,6 +4,7 @@ import { ArchDiagram } from "@/components/ArchDiagram";
 import { Diff } from "@/components/Diff";
 import { Rich } from "@/components/Rich";
 import { Phone } from "@/components/Shots";
+import { pickLongforms } from "@/components/longform";
 import { projects, type Case, type Project } from "@/content/projects";
 
 // A4 print layout rendered to PDF by scripts/pdf.mjs. Not linked from the site.
@@ -57,7 +58,7 @@ const highlights = [
 ];
 
 // How many cases get the full write-up; the rest are listed briefly.
-const FULL_CASES: Record<string, number> = { keepsa: 4, "bull-and-bear": 3, "mask-aligner": 3, union: 3 };
+const FULL_CASES: Record<string, number> = { keepsa: 4, "bull-and-bear": 6, "mask-aligner": 3, union: 3 };
 
 function H2({ children }: { children: React.ReactNode }) {
   return <h2 className="mb-3 border-b border-line pb-1.5 text-[13pt] font-bold">{children}</h2>;
@@ -96,6 +97,8 @@ function ProjectSection({ p }: { p: Project }) {
   const n = FULL_CASES[p.slug] ?? p.cases.length;
   const full = p.cases.slice(0, n);
   const brief = p.cases.slice(n);
+  const { picked, covered } = pickLongforms(full.map((c) => c.title));
+  const blocks = full.filter((c) => !covered.has(c.title));
   const meta = [
     { k: "기간", v: p.period },
     { k: "역할", v: `${p.role} · ${p.team}` },
@@ -167,7 +170,13 @@ function ProjectSection({ p }: { p: Project }) {
 
       <div className="mt-6">
         <div className="space-y-3">
-          {full.map((c, i) => (
+          {picked.map((l, i) => (
+            <div key={l.titles[0]} className={i === 0 ? "" : "break-before-page"}>
+              {i === 0 && <H2>대표 사례</H2>}
+              <l.Component />
+            </div>
+          ))}
+          {blocks.map((c, i) => (
             <div key={c.title} className="break-inside-avoid">
               {i === 0 && <H2>주요 작업</H2>}
               <CaseBlock c={c} />

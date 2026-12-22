@@ -6,6 +6,7 @@ import { Diff } from "@/components/Diff";
 import { Rich } from "@/components/Rich";
 import { Gallery, ShotFigure } from "@/components/Shots";
 import { MergedBadge, Tag } from "@/components/Tag";
+import { pickLongforms } from "@/components/longform";
 import { getProject, projects } from "@/content/projects";
 
 export const dynamicParams = false;
@@ -36,10 +37,16 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const idx = projects.findIndex((x) => x.slug === p.slug);
   const next = projects[(idx + 1) % projects.length];
 
+  const { picked, covered: coveredSet } = pickLongforms(p.cases.map((c) => c.title));
+  const covered = coveredSet;
+
   const toc = [
     ...(p.gallery ? [{ id: "screens", label: "화면" }] : []),
     { id: "architecture", label: "구조와 담당 범위" },
-    ...p.cases.map((c, i) => ({ id: `case-${i + 1}`, label: c.title, ref: c.refs.split(" · ")[0].replace("PR ", "") })),
+    ...p.cases
+      .map((c, i) => ({ c, i }))
+      .filter(({ c }) => !covered.has(c.title) || picked.some((l) => l.titles[0] === c.title))
+      .map(({ c, i }) => ({ id: `case-${i + 1}`, label: c.title, ref: c.refs.split(" · ")[0].replace("PR ", "") })),
     { id: "also", label: "그 밖에 한 일" },
     { id: "retro", label: "회고" },
   ];
@@ -163,8 +170,30 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
           <section className="space-y-8">
             <h2 className="border-b border-line pb-3 text-xl font-bold tracking-tight">주요 작업</h2>
-            {p.cases.map((c, i) => (
-              <article key={c.title} id={`case-${i + 1}`} className="card scroll-mt-20 overflow-hidden">
+            {p.cases.map((c, i) => {
+              const Long = picked.find((l) => l.titles[0] === c.title)?.Component;
+              const isCovered = covered.has(c.title);
+              const long = Long && (
+                  <article key={`${c.title}-long`} id={`case-${i + 1}`} className="card hidden scroll-mt-20 overflow-hidden lg:block">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-2 px-5 py-2.5">
+                      <span className="text-xs font-semibold text-accent">대표 사례</span>
+                      <MergedBadge />
+                    </div>
+                    <div className="p-6">
+                      <div className="longform">
+                        <Long />
+                      </div>
+                    </div>
+                  </article>
+              );
+              // Long forms are laid out at A4 width, so narrow screens get the short write-up instead.
+              return [
+              long,
+              <article
+                key={c.title}
+                id={isCovered ? undefined : `case-${i + 1}`}
+                className={`card scroll-mt-20 overflow-hidden ${isCovered ? "lg:hidden" : ""}`}
+              >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-2 px-5 py-2.5">
                   <span className="font-mono text-xs text-muted">{c.refs.replace(/PR /g, "")}</span>
                   <MergedBadge />
@@ -211,8 +240,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                     </div>
                   )}
                 </div>
-              </article>
-            ))}
+              </article>,
+              ];
+            })}
           </section>
 
           <section>
