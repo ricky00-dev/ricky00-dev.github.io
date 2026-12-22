@@ -106,7 +106,7 @@ export const projects: Project[] = [
       },
     ],
     tagline: "SNS·AI로 장소를 발견하고 동선을 기록·공유하는 위치 기반 서비스",
-    period: "2026.07 – 진행 중 (베타 후 리뉴얼)",
+    period: "2026.07 – 진행 중",
     team: "원년멤버(Founding Member)",
     role: "Backend · 앱 일부",
     stack: ["FastAPI", "SQLAlchemy (async)", "PostgreSQL", "Redis", "Alembic", "Pytest", "FCM", "Flutter"],
