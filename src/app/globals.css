@@ -71,3 +71,17 @@ body {
   line-height: 1.6;
   zoom: 1.18;
 }
+
+/* Slide-style cases on the site: each slide of the PDF becomes a card. Sizes inside are print units, scaled up. */
+.deck-web {
+  zoom: 1.1;
+}
+.deck-web .slide {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  padding: 8mm 9mm;
+}
+.deck-web .slide + .slide {
+  margin-top: 5mm;
+}

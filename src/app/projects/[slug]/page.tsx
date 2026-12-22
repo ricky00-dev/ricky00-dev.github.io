@@ -6,7 +6,7 @@ import { Diff } from "@/components/Diff";
 import { Rich } from "@/components/Rich";
 import { Gallery, ShotFigure } from "@/components/Shots";
 import { MergedBadge, Tag } from "@/components/Tag";
-import { pickLongforms } from "@/components/longform";
+import { siteDecks } from "@/components/deck";
 import { getProject, projects } from "@/content/projects";
 
 export const dynamicParams = false;
@@ -37,15 +37,17 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const idx = projects.findIndex((x) => x.slug === p.slug);
   const next = projects[(idx + 1) % projects.length];
 
-  const { picked, covered: coveredSet } = pickLongforms(p.cases.map((c) => c.title));
-  const covered = coveredSet;
+  // Cases told at length as slides; the short write-up of the same case is shown only on narrow screens.
+  const decks = siteDecks[p.slug] ?? [];
+  const covered = new Set(decks.flatMap((d) => d.covers));
 
   const toc = [
     ...(p.gallery ? [{ id: "screens", label: "화면" }] : []),
     { id: "architecture", label: "구조와 담당 범위" },
+    ...decks.map((d, i) => ({ id: `deck-${i + 1}`, label: d.name, ref: "대표" })),
     ...p.cases
       .map((c, i) => ({ c, i }))
-      .filter(({ c }) => !covered.has(c.title) || picked.some((l) => l.titles[0] === c.title))
+      .filter(({ c }) => !covered.has(c.title))
       .map(({ c, i }) => ({ id: `case-${i + 1}`, label: c.title, ref: c.refs.split(" · ")[0].replace("PR ", "") })),
     { id: "also", label: "그 밖에 한 일" },
     { id: "retro", label: "회고" },
@@ -168,27 +170,28 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             </div>
           </section>
 
+          {decks.length > 0 && (
+            <section className="hidden space-y-12 lg:block">
+              {decks.map((d, i) => (
+                <div key={d.name} id={`deck-${i + 1}`} className="scroll-mt-20">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3">
+                    <span className="text-xs font-semibold text-accent">대표 사례 {i + 1}</span>
+                    <h2 className="text-xl font-bold tracking-tight">{d.name}</h2>
+                    <span className="text-sm text-muted">{d.note}</span>
+                  </div>
+                  <div className="deck-web mt-6">{d.pages}</div>
+                </div>
+              ))}
+            </section>
+          )}
+
           <section className="space-y-8">
-            <h2 className="border-b border-line pb-3 text-xl font-bold tracking-tight">주요 작업</h2>
+            <h2 className="border-b border-line pb-3 text-xl font-bold tracking-tight">
+              {decks.length > 0 ? <><span className="lg:hidden">주요 작업</span><span className="hidden lg:inline">그 밖의 주요 작업</span></> : "주요 작업"}
+            </h2>
             {p.cases.map((c, i) => {
-              const Long = picked.find((l) => l.titles[0] === c.title)?.Component;
               const isCovered = covered.has(c.title);
-              const long = Long && (
-                  <article key={`${c.title}-long`} id={`case-${i + 1}`} className="card hidden scroll-mt-20 overflow-hidden lg:block">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-2 px-5 py-2.5">
-                      <span className="text-xs font-semibold text-accent">대표 사례</span>
-                      <MergedBadge />
-                    </div>
-                    <div className="p-6">
-                      <div className="longform">
-                        <Long />
-                      </div>
-                    </div>
-                  </article>
-              );
-              // Long forms are laid out at A4 width, so narrow screens get the short write-up instead.
-              return [
-              long,
+              return (
               <article
                 key={c.title}
                 id={isCovered ? undefined : `case-${i + 1}`}
@@ -240,8 +243,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                     </div>
                   )}
                 </div>
-              </article>,
-              ];
+              </article>
+              );
             })}
           </section>
 

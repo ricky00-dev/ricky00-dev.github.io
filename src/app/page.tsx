@@ -54,8 +54,7 @@ export default function Home() {
             서비스를 <span className="text-accent">끝까지</span> 만듭니다.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Spring Boot와 FastAPI 백엔드를 중심으로, 웹과 앱 화면, 배포와 운영까지 직접 만들어 왔습니다. 최근에는
-            졸업 전시 프로젝트 불앤베어를 운영 서버까지 올려 캡스톤 페스티벌 장려상을 받았고, 위치 기반 서비스 Keepsa에 원년멤버로 합류해 백엔드를 맡고 있습니다. 웨이퍼를 정렬하는 반도체 장비 소프트웨어로는 캡스톤디자인 경진대회 은상을 받았습니다.
+            문제를 재현하고, 방법을 비교해 고른 뒤, 결과를 숫자로 남깁니다.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3 text-sm font-medium">
             <Link href="/#projects" className="rounded-md bg-fg px-4 py-2.5 text-white transition hover:bg-fg/85">
@@ -68,6 +67,19 @@ export default function Home() {
               GitHub ↗
             </a>
           </div>
+          <dl className="mt-14 grid max-w-3xl gap-6 border-t border-line pt-8 sm:grid-cols-3">
+            {[
+              { value: "1.2s → 178ms", label: "두 글자 검색 응답", project: "Keepsa 운영" },
+              { value: "p95 0.48s", label: "운영 서버 동시 100명 부하 테스트", project: "불앤베어" },
+              { value: "132px → 0.37px", label: "실장비 X·Y 정렬 오차", project: "Mask Aligner" },
+            ].map((h) => (
+              <div key={h.value}>
+                <dd className="text-2xl font-bold tracking-tight text-accent">{h.value}</dd>
+                <dt className="mt-1 text-sm text-muted">{h.label}</dt>
+                <p className="text-xs text-faint">{h.project}</p>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
