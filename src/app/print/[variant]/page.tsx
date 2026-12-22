@@ -6,8 +6,9 @@ import { Diff } from "@/components/Diff";
 import { Rich } from "@/components/Rich";
 import { Phone } from "@/components/Shots";
 import type { Project } from "@/content/projects";
-import { FLAGSHIP_CASES, getVariant, resolve, variants, ways, type Options, type PrintCase } from "@/content/variants";
+import { FLAGSHIP_CASES, SEARCH_FLAGSHIP_CASE, getVariant, resolve, variants, ways, type Options, type PrintCase } from "@/content/variants";
 import { Flagship } from "./Flagship";
+import { SearchFlagship } from "./SearchFlagship";
 
 // Job-specific A4 editions of the portfolio, rendered to PDF by scripts/pdf.mjs. Not linked from the site.
 export const metadata: Metadata = {
@@ -173,7 +174,10 @@ function ProjectSection({ p, cases, rest, lead }: { p: Project; cases: PrintCase
   const shown = rest.slice(0, REST_LIMIT);
   // When an edition lists both halves of the load-test story, tell it once at length instead.
   const flagship = FLAGSHIP_CASES.every((t) => cases.some((c) => c.title === t));
-  const blocks = flagship ? cases.filter((c) => !FLAGSHIP_CASES.includes(c.title)) : cases;
+  const searchFlagship = cases.some((c) => c.title === SEARCH_FLAGSHIP_CASE);
+  const blocks = cases.filter(
+    (c) => !(flagship && FLAGSHIP_CASES.includes(c.title)) && !(searchFlagship && c.title === SEARCH_FLAGSHIP_CASE),
+  );
 
   return (
     <section className="break-before-page">
@@ -237,6 +241,13 @@ function ProjectSection({ p, cases, rest, lead }: { p: Project; cases: PrintCase
         <div className="mt-6">
           <H2>대표 사례</H2>
           <Flagship />
+        </div>
+      )}
+
+      {searchFlagship && (
+        <div className="mt-6">
+          <H2>대표 사례</H2>
+          <SearchFlagship />
         </div>
       )}
 

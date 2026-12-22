@@ -197,6 +197,9 @@ export const ways = [
 // The two cases that the long-form Flagship section replaces when an edition lists both.
 export const FLAGSHIP_CASES = ["전시 관람객 100명 동시 접속 대비", "서버가 멈춘 원인은 GC가 아니라 스왑이었다"];
 
+// Keepsa's long-form case, shown by SearchFlagship wherever an edition lists it.
+export const SEARCH_FLAGSHIP_CASE = "두 글자 검색어가 표 전체를 읽던 문제";
+
 // Cases written for one edition only (the site lists them under "그 밖에 한 일").
 const extraCases: Record<string, PrintCase[]> = {
   keepsa: [
