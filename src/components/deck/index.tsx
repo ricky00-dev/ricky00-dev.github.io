@@ -1,7 +1,7 @@
 // The told-at-length cases, shared by the PDF editions and the site's project pages.
 import type { ReactNode } from "react";
 import { ArchitectureDeck } from "./ArchitectureDeck";
-import { DebateDeck } from "./DebateDeck";
+import { DebateDeck, DebateDeckShort } from "./DebateDeck";
 import { LoadTestDeck } from "./LoadTestDeck";
 import { MaskAlignerDeck } from "./MaskAlignerDeck";
 import { SearchDeck } from "./SearchDeck";
@@ -22,6 +22,12 @@ export const D = {
     name: "토론 재사용과 비용",
     note: "같은 종목 동시 요청 6건을 토론 1건으로",
     pages: <DebateDeck />,
+    covers: ["같은 데이터면 토론을 다시 돌리지 않기", "LLM 비용 상한"],
+  },
+  debateShort: {
+    name: "토론 재사용과 비용",
+    note: "같은 종목 동시 요청 6건을 토론 1건으로",
+    pages: <DebateDeckShort />,
     covers: ["같은 데이터면 토론을 다시 돌리지 않기", "LLM 비용 상한"],
   },
   load: {

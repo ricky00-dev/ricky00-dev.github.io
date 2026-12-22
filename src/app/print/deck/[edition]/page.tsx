@@ -113,7 +113,7 @@ const editions: Edition[] = [
     used: "React · TypeScript · Flutter · GitHub Actions · Testcontainers · Flyway · Nginx · Caddy",
     timeline: false,
     blocks: [
-      { slug: "bull-and-bear", decks: [D.architecture, D.debate], summary: true },
+      { slug: "bull-and-bear", decks: [D.architecture, D.debateShort], summary: true },
       { slug: "keepsa", decks: [D.search, D.voice], summary: true },
       { slug: "union", brief: ["JWT 인증과 Auth 도메인", "한글 자모 분해 검색", "Redis ZSET 인기 검색어와 차등 캐시", "FCM 푸시와 인박스 알림"] },
     ],
