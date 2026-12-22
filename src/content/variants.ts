@@ -3,7 +3,7 @@ import { projects, type Case, type Project } from "./projects";
 // Job-specific PDF editions of the portfolio. Each edition picks a few cases per project
 // and shows them in depth; the facts stay in projects.ts, with edition-only additions here.
 
-export type PrintCase = Case & { why?: string };
+export type PrintCase = Case & { why?: string; cost?: string; cond?: string; options?: Options };
 
 // "Why this approach": what was weighed and why it was chosen. Keyed by case title.
 const whys: Record<string, string> = {
@@ -38,6 +38,129 @@ const whys: Record<string, string> = {
   "키 두 쌍을 동시에 맞추기":
     "마스크를 올린 채로는 키 간격이 15% 크게 보여 두 쌍의 오차를 동시에 0으로 만들 수 없었습니다. 그래서 실제로 정렬이 이뤄지는 높이, 즉 마스크를 내린 상태에서 재도록 순서를 바꿨습니다. 검출은 YOLO 하나에 의존하지 않고 모양 기반 검색을 함께 두었고, 키가 보이지 않으면 추정해서 움직이지 않고 모터를 멈추게 했습니다.",
 };
+
+// What each choice cost, or what it still does not cover. Keyed by case title.
+const costs: Record<string, string> = {
+  "두 글자 검색어가 표 전체를 읽던 문제":
+    "인덱스 두 개가 디스크를 약 85MB 더 씁니다(운영 135만 행 기준 예상). 딱 두 글자 조각에만 해당하고, 한 글자 검색어는 여전히 인덱스를 쓰지 못합니다.",
+  "운영 콘솔 2단계 인증과 권한 분리":
+    "서버의 비밀키를 바꾸면 운영자 전원이 OTP를 다시 등록해야 하고, 운영 콘솔 계정은 이메일·비밀번호 계정만 쓸 수 있습니다.",
+  "신고가 실제 조치로 이어지도록 모더레이션 재설계":
+    "앱에 리뷰 댓글과 동선 댓글 화면이 아직 없어, 그 두 가지에는 신고 버튼을 붙이지 못했습니다.",
+  "한 번도 작동하지 않던 자동 방문 인증 되살리기":
+    "10분 미만의 짧은 방문은 자동으로 인증되지 않아 사용자가 직접 답해야 합니다.",
+  "배포 관문과 모니터링의 거짓 경보 줄이기":
+    "실제 장애 알림이 최대 1분 늦어지고, 실행 기록이 정말 없을 때는 배포 관문이 60초 더 걸립니다.",
+  "약관에 맞지 않던 외부 API 응답 저장 걷어내기":
+    "캐시가 없어져, 가까운 위치에서 반복되는 요청도 매번 외부 API를 호출합니다.",
+  "같은 데이터면 토론을 다시 돌리지 않기":
+    "비용 상한은 잠그지 않았기 때문에, 동시 요청이 몰리면 토론 1~2건만큼 상한을 넘을 수 있습니다.",
+  "서버 한 대 운영: 밖으로 여는 문은 하나, 복구는 미리 해 보기":
+    "서버가 한 대라 서버가 멈추면 서비스도 멈추고, 백업 파일이 같은 서버에만 있습니다.",
+  "한글 자모 분해 검색": "이름을 저장하거나 고칠 때마다 분해한 값을 함께 써야 하고, 컬럼이 하나 늘어납니다.",
+  "정수 픽셀 측정을 서브픽셀로":
+    "오차는 화면 픽셀로만 쟀습니다. 픽셀을 실제 길이로 바꾸는 교정을 하지 못해 μm 단위 정확도는 말할 수 없습니다.",
+  "θ 회전까지 자동으로":
+    "키가 겹친 상태에서는 측정이 약 ±2px 튀어, 완료 직전에 맴도는 경우가 있었습니다. 이후 겹침 대응 작업으로 보완했습니다.",
+  "키 두 쌍을 동시에 맞추기": "정렬할 때마다 마스크를 내리고 올리는 시간이 각 5초씩 더 듭니다.",
+};
+
+// How the numbers were measured. Keyed by case title.
+const conds: Record<string, string> = {
+  "두 글자 검색어가 표 전체를 읽던 문제":
+    "평가 DB 70만 행, 검색어 152건을 같은 코드에서 인덱스만 켜고 꺼서 비교. 운영 수치는 '블루 보틀' 검색 기준.",
+  "운영 콘솔 2단계 인증과 권한 분리": "자동 테스트와 로컬 브라우저 확인 기준.",
+  "신고가 실제 조치로 이어지도록 모더레이션 재설계":
+    "마이그레이션은 옛 표에 신고 3건을 넣고 upgrade → downgrade → upgrade 왕복으로 확인.",
+  "한 번도 작동하지 않던 자동 방문 인증 되살리기":
+    "end-to-end 테스트는 위치가 한 곳으로 확정된 경우. 후보가 여러 곳이면 사용자 확인 경로로 가며, 실기기 검증은 별도.",
+  "배포 관문과 모니터링의 거짓 경보 줄이기": "가짜 gh와 가짜 서버로 재현한 결과.",
+  "같은 초에 두 번 갱신하면 뚫리던 토큰 재사용 탐지": "커버리지 분모에서 AI 서비스 연동 파일 2개는 제외한 값.",
+  "판정 전에는 AI 판정이 새지 않게": "가짜 워커를 붙인 Testcontainers(PostgreSQL 16) 통합 테스트 기준.",
+  "같은 데이터면 토론을 다시 돌리지 않기": "동시 6건 테스트에서 실제로 유니크 위반 경로를 탔음을 로그로 확인.",
+  "서버 한 대 운영: 밖으로 여는 문은 하나, 복구는 미리 해 보기": "로컬에서 운영 구성 그대로 띄워 확인.",
+  "한글 자모 분해 검색": "응답 시간은 측정하지 않았습니다.",
+  "JWT 인증과 Auth 도메인": "PR 기록이 간단해, 테스트 수 같은 수치는 남아 있지 않습니다.",
+  "정수 픽셀 측정을 서브픽셀로": "합성 이미지 벤치마크와 2026-10-02 실장비 기록.",
+  "θ 회전까지 자동으로": "2026-10-12 실장비에서 θ + XY 전체 정렬 3회.",
+  "실장비 프레임으로 YOLO 다시 학습":
+    "녹화한 정지 프레임 383장의 오프라인 평가. 자동 라벨의 정답은 규칙 기반 검출 결과.",
+  "키 두 쌍을 동시에 맞추기": "2026-11-20 실장비. 쌍별 오차 (+1.8, −0.5)px, (−0.4, +2.4)px.",
+};
+
+export type Options = {
+  criteria: string[];
+  columns: { name: string; chosen?: boolean; cells: { ok: boolean | null; text: string }[] }[];
+  note?: string;
+};
+
+// Alternatives laid side by side, where the record shows what was compared. Keyed by case title.
+const optionTables: Record<string, Options> = {
+  "두 글자 검색어가 표 전체를 읽던 문제": {
+    criteria: ["드문 이름도 빠른가", "먼 곳의 정답을 놓치지 않는가", "운영 환경을 바꾸지 않는가"],
+    columns: [
+      {
+        name: "근처부터 찾기 (2km → 5km → 전체)",
+        cells: [
+          { ok: false, text: "세 단계를 다 돌아 표 전체의 약 8배를 읽음" },
+          { ok: false, text: "범위를 제한하면 빠짐" },
+          { ok: true, text: "코드만 변경" },
+        ],
+      },
+      {
+        name: "두 글자 검색 확장 (pg_bigm)",
+        cells: [
+          { ok: null, text: "시험하지 않음" },
+          { ok: null, text: "시험하지 않음" },
+          { ok: false, text: "운영 이미지에 없고, CI · 평가 DB · 운영을 모두 맞춰야 함" },
+        ],
+      },
+      {
+        name: "SQL 함수 + GIN 인덱스",
+        chosen: true,
+        cells: [
+          { ok: true, text: "읽은 블록 p95 115k → 9.4k" },
+          { ok: true, text: "전국을 찾고 정렬만 가까운 순" },
+          { ok: true, text: "표준 기능만 사용, DROP으로 원복" },
+        ],
+      },
+    ],
+  },
+};
+
+// "일하는 방식": habits that show across projects, each with where it can be checked.
+export const ways = [
+  {
+    title: "계약 문서를 먼저 쓴다",
+    why: "불앤베어는 Spring 서버와 Python AI 워커를 두 사람이 나눠 만들었습니다. 서로의 완성을 기다리지 않으려면 주고받을 형식부터 정해야 했습니다.",
+    did: "워커 API 계약 문서 v0.1을 먼저 쓰고, 그 형식대로 동작하는 가짜 워커로 검색 → 토론 → 중계 → 판정 → 공개 흐름을 먼저 완성했습니다. 형식이 바뀔 때마다 버전과 변경 이력을 남겼고, 필요한 변경은 PR 본문에서 이유와 함께 팀원에게 요청했습니다.",
+    proof: "docs/worker-api.md (v0.1 → v0.13)",
+    href: "https://github.com/ricky00-dev/bull-and-bear/blob/main/docs/worker-api.md",
+  },
+  {
+    title: "결정은 이유와 함께, 하지 않기로 한 것도 적는다",
+    why: "LLM 토론은 1~2분이 걸립니다. 무엇으로 대기 시간을 줄일지 여러 방법이 있었고, 나중에 왜 그렇게 했는지 설명할 수 있어야 했습니다.",
+    did: "재사용과 사전 계산, 발언 병렬화 제안, 이벤트 로그 기반 중계, 부하·비용 보호, 서버 분리까지 결정 다섯 건을 문서로 남겼습니다. 토큰 단위 스트리밍을 하지 않는 이유처럼 고르지 않은 것도 함께 적었습니다.",
+    proof: "docs/ARCHITECTURE.md (ADR-1 ~ 5)",
+    href: "https://github.com/ricky00-dev/bull-and-bear/blob/main/docs/ARCHITECTURE.md",
+  },
+  {
+    title: "테스트가 정말 결함을 잡는지 확인한다",
+    why: "통과하는 테스트가 있다는 것과, 그 테스트가 결함을 잡아낸다는 것은 다릅니다.",
+    did: "Keepsa 모더레이션에서는 숨김·정지 검사를 일부러 빼서 테스트 4개가 실패하는 것을 확인했습니다. 검색 인덱스는 켰을 때와 껐을 때 결과가 같은지를 테스트로 고정했고, 배포 관문은 가짜 gh로 통과와 차단 두 경우를 모두 재현했습니다.",
+    proof: "Keepsa PR #84 · #102 · #106",
+  },
+  {
+    title: "모르는 것은 모른다고 적고, 다시 돌아온다",
+    why: "확인하지 못한 것을 덮어 두면 다음 사람도, 나중의 나도 같은 곳에서 다시 막힙니다.",
+    did: "부하 테스트에서 6~7초 멈춤의 원인을 찾지 못했을 때 '원인 미확인'으로 문서에 남겼고, 11일 뒤 다시 재현해 원인을 찾았습니다. 그때도 고친 효과를 아직 확인하지 못했다는 한계를 함께 적었습니다.",
+    proof: "docs/LOAD-TEST.md",
+    href: "https://github.com/ricky00-dev/bull-and-bear/blob/develop/docs/LOAD-TEST.md",
+  },
+];
+
+// The two cases that the long-form Flagship section replaces when an edition lists both.
+export const FLAGSHIP_CASES = ["전시 관람객 100명 동시 접속 대비", "서버가 멈춘 원인은 GC가 아니라 스왑이었다"];
 
 // Cases written for one edition only (the site lists them under "그 밖에 한 일").
 const extraCases: Record<string, PrintCase[]> = {
@@ -91,7 +214,7 @@ const extraCases: Record<string, PrintCase[]> = {
         "매일 DB를 덤프해 14일 보관하고, 확인을 받은 뒤 API를 멈추고 복구한 다음 다시 켜는 복구 스크립트를 만들었습니다.",
       ],
       result:
-        "운영 구성 그대로 띄워 외부에서 /actuator가 **404**인 것을 확인했고, 백업 뒤 데이터를 바꾸고 복구해 원래 값으로 돌아오는 것을 확인했습니다. 백업이 같은 서버에만 있다는 한계는 문서에 남겼습니다.",
+        "운영 구성 그대로 띄워 외부에서 /actuator가 **404**인 것을 확인했고, 백업 뒤 데이터를 바꾸고 복구해 원래 값으로 돌아오는 것을 확인했습니다.",
       refs: "PR #10 · #31",
       diff: [
         { label: "외부에 열린 포트", before: "-", after: "80 · 443 (Caddy)" },
@@ -125,26 +248,26 @@ export const variants: Variant[] = [
     intro:
       "Spring Boot와 FastAPI로 API를 만들고, 운영 서버에 올려 직접 운영했습니다. 문제를 만나면 먼저 재현하고, 방법을 비교해 고른 뒤, 고친 결과를 테스트와 측정값으로 남깁니다. 위치 기반 서비스 Keepsa에 원년멤버로 합류해 백엔드를 맡고 있고, 졸업 전시 프로젝트 불앤베어로 캡스톤 페스티벌 장려상을 받았습니다.",
     highlights: [
-      { value: "1.2s → 178ms", label: "두 글자 검색 응답 (Keepsa 운영)" },
       { value: "p95 0.48s", label: "운영 서버 동시 100명 부하 테스트 (불앤베어)" },
+      { value: "1.2s → 178ms", label: "두 글자 검색 응답 (Keepsa 운영)" },
       { value: "TOTP 2FA", label: "운영 콘솔 2단계 인증 직접 구현 (Keepsa)" },
     ],
     full: [
+      {
+        project: "bull-and-bear",
+        cases: [
+          "전시 관람객 100명 동시 접속 대비",
+          "서버가 멈춘 원인은 GC가 아니라 스왑이었다",
+          "판정 전에는 AI 판정이 새지 않게",
+          "같은 데이터면 토론을 다시 돌리지 않기",
+        ],
+      },
       {
         project: "keepsa",
         cases: [
           "두 글자 검색어가 표 전체를 읽던 문제",
           "운영 콘솔 2단계 인증과 권한 분리",
           "신고가 실제 조치로 이어지도록 모더레이션 재설계",
-        ],
-      },
-      {
-        project: "bull-and-bear",
-        cases: [
-          "판정 전에는 AI 판정이 새지 않게",
-          "같은 데이터면 토론을 다시 돌리지 않기",
-          "전시 관람객 100명 동시 접속 대비",
-          "서버가 멈춘 원인은 GC가 아니라 스왑이었다",
         ],
       },
       { project: "union", cases: ["한글 자모 분해 검색", "JWT 인증과 Auth 도메인"] },
@@ -261,7 +384,7 @@ export function resolve(v: Variant): {
     const picked = cases.map((title) => {
       const c = pool.find((x) => x.title === title);
       if (!c) throw new Error(`variants.ts: no case "${title}" in ${project}`);
-      return { ...c, why: c.why ?? whys[title] };
+      return { ...c, why: c.why ?? whys[title], cost: costs[title], cond: conds[title], options: optionTables[title] };
     });
     // Everything not written up in full, most relevant first. A stable sort keeps the source order otherwise.
     const others = [

@@ -6,7 +6,8 @@ import { Diff } from "@/components/Diff";
 import { Rich } from "@/components/Rich";
 import { Phone } from "@/components/Shots";
 import type { Project } from "@/content/projects";
-import { getVariant, resolve, variants, type PrintCase } from "@/content/variants";
+import { FLAGSHIP_CASES, getVariant, resolve, variants, ways, type Options, type PrintCase } from "@/content/variants";
+import { Flagship } from "./Flagship";
 
 // Job-specific A4 editions of the portfolio, rendered to PDF by scripts/pdf.mjs. Not linked from the site.
 export const metadata: Metadata = {
@@ -56,6 +57,48 @@ function Label({ children }: { children: React.ReactNode }) {
   return <div className="pt-[1px] text-[8.5pt] font-semibold text-faint">{children}</div>;
 }
 
+function OptionTable({ o }: { o: Options }) {
+  return (
+    <table className="w-full border-separate border-spacing-x-1 border-spacing-y-1 text-[8.5pt] leading-[1.4]">
+      <thead>
+        <tr>
+          <th className="w-[24%]" />
+          {o.columns.map((c) => (
+            <th
+              key={c.name}
+              className={`rounded-md px-2 py-1 text-left font-semibold ${c.chosen ? "bg-fg text-white" : "text-muted"}`}
+            >
+              {c.name}
+              {c.chosen && <span className="ml-1 font-normal opacity-80">· 선택</span>}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {o.criteria.map((k, i) => (
+          <tr key={k}>
+            <td className="pr-2 font-semibold">{k}</td>
+            {o.columns.map((c) => {
+              const cell = c.cells[i];
+              return (
+                <td
+                  key={c.name}
+                  className={`rounded-md border px-2 py-1 align-top ${c.chosen ? "border-fg" : "border-line"} ${cell.ok === null ? "text-faint" : ""}`}
+                >
+                  <span className={`mr-1 font-semibold ${cell.ok ? "text-accent" : "text-faint"}`}>
+                    {cell.ok === null ? "–" : cell.ok ? "✓" : "✕"}
+                  </span>
+                  {cell.text}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 function CaseBlock({ c }: { c: PrintCase }) {
   return (
     <article className="case rounded-lg border border-line p-4">
@@ -71,6 +114,14 @@ function CaseBlock({ c }: { c: PrintCase }) {
       <div className="rows mt-3 grid grid-cols-[2.6rem_1fr] gap-x-3 gap-y-2.5">
         <Label>문제</Label>
         <p className="text-muted">{c.problem}</p>
+        {c.options && (
+          <>
+            <Label>비교</Label>
+            <div className="break-inside-avoid">
+              <OptionTable o={c.options} />
+            </div>
+          </>
+        )}
         {c.why && (
           <>
             <Label>판단</Label>
@@ -90,7 +141,19 @@ function CaseBlock({ c }: { c: PrintCase }) {
         <p>
           <Rich text={c.result} />
         </p>
+        {c.cost && (
+          <>
+            <Label>대가</Label>
+            <p className="text-muted">{c.cost}</p>
+          </>
+        )}
       </div>
+      {c.cond && (
+        <p className="mt-2.5 border-t border-line pt-2 text-[8pt] text-faint">
+          <span className="mr-1.5 font-semibold text-muted">조건</span>
+          {c.cond}
+        </p>
+      )}
     </article>
   );
 }
@@ -108,6 +171,9 @@ function ProjectSection({ p, cases, rest, lead }: { p: Project; cases: PrintCase
   // Demo, report and live links; the repo is already in the header and PRs are cited inline.
   const extra = p.links.filter((l) => l.href !== p.repo && !l.label.includes("PR"));
   const shown = rest.slice(0, REST_LIMIT);
+  // When an edition lists both halves of the load-test story, tell it once at length instead.
+  const flagship = FLAGSHIP_CASES.every((t) => cases.some((c) => c.title === t));
+  const blocks = flagship ? cases.filter((c) => !FLAGSHIP_CASES.includes(c.title)) : cases;
 
   return (
     <section className="break-before-page">
@@ -167,8 +233,15 @@ function ProjectSection({ p, cases, rest, lead }: { p: Project; cases: PrintCase
         <ArchDiagram layers={p.architecture} compact />
       </div>
 
+      {flagship && (
+        <div className="mt-6">
+          <H2>대표 사례</H2>
+          <Flagship />
+        </div>
+      )}
+
       <div className="mt-6 space-y-3">
-        {cases.map((c, i) => (
+        {blocks.map((c, i) => (
           <div key={c.title}>
             {i === 0 && <H2>주요 작업</H2>}
             <CaseBlock c={c} />
@@ -384,6 +457,43 @@ export default async function VariantPage({ params }: PageProps<"/print/[variant
       {full.map((f, i) => (
         <ProjectSection key={f.p.slug} {...f} lead={i === 0} />
       ))}
+
+      <section className="mt-10">
+        {[ways.slice(0, 2), ways.slice(2)].map((row, r) => (
+          <div key={r} className={`break-inside-avoid ${r ? "pt-3" : ""}`}>
+            {r === 0 && (
+              <>
+                <h1 className="text-[22pt] font-bold tracking-tight">일하는 방식</h1>
+                <p className="mt-1 mb-4 text-muted">프로젝트가 달라도 반복한 습관입니다. 각각 어디서 확인할 수 있는지 함께 적었습니다.</p>
+              </>
+            )}
+            <div className="grid grid-cols-2 gap-3">
+              {row.map((w, i) => (
+                <article key={w.title} className="rounded-lg border border-line p-4">
+                  <div className="font-mono text-[8pt] text-faint">0{r * 2 + i + 1}</div>
+                  <h3 className="text-[11.5pt] font-bold">{w.title}</h3>
+                  <div className="mt-2 grid grid-cols-[2.2rem_1fr] gap-x-2 gap-y-1.5">
+                    <Label>왜</Label>
+                    <p className="text-muted">{w.why}</p>
+                    <Label>한 일</Label>
+                    <p>{w.did}</p>
+                    <Label>근거</Label>
+                    <p className="font-mono text-[8pt]">
+                      {w.href ? (
+                        <a href={w.href} className="text-accent">
+                          {w.proof} ↗
+                        </a>
+                      ) : (
+                        w.proof
+                      )}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
 
       {brief.length > 0 && (
         <section className="mt-8 break-inside-avoid">
