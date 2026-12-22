@@ -202,7 +202,7 @@ export function Flagship() {
       </Box>
 
       <div className="grid grid-cols-2 gap-3">
-        <Box title="4. 조치">
+        <Box title="4. 조치 (저장소에 반영)">
           <Diff
             compact
             rows={[
@@ -217,6 +217,10 @@ export function Flagship() {
             <li className="flex gap-1.5">
               <span className="text-faint">·</span>
               <span>API 컨테이너는 메모리가 상한을 넘으면 느려지는 대신 종료될 수 있습니다.</span>
+            </li>
+            <li className="flex gap-1.5">
+              <span className="text-faint">·</span>
+              <span>이 조치는 저장소에 반영했고, 운영 서버에는 아직 적용하지 않았습니다.</span>
             </li>
             <li className="flex gap-1.5">
               <span className="text-faint">·</span>
