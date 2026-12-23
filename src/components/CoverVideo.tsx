@@ -31,7 +31,7 @@ export function CoverVideo({ src, poster, label }: { src: string; poster: string
       loop
       playsInline
       preload="none"
-      className="h-full w-full bg-black object-cover"
+      className="h-full w-full bg-black object-contain"
     />
   );
 }

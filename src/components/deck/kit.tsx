@@ -29,13 +29,13 @@ export function Slide({
     <section className="slide flex flex-col">
       <div className="flex items-baseline gap-3">
         <span className="shrink-0 text-[10pt] text-faint">{kicker}</span>
-        <h2 className="text-[20pt] leading-tight font-bold tracking-tight">{title}</h2>
+        <h2 className="text-[16pt] leading-tight font-bold tracking-tight">{title}</h2>
       </div>
       {hero ? (
         <div className="mt-5 flex items-stretch gap-5">
           <div className="shrink-0">
             {hero.before && <div className="font-mono text-[9.5pt] text-faint line-through decoration-faint/60">{hero.before}</div>}
-            <div className="text-[30pt] leading-none font-bold tracking-tight whitespace-nowrap">{hero.value}</div>
+            <div className="text-[20pt] leading-none font-bold tracking-tight whitespace-nowrap">{hero.value}</div>
             <div className="mt-1.5 text-[8.5pt] text-faint">{hero.label}</div>
           </div>
           {lead && <p className="self-center border-l-2 border-fg pl-5 text-[11pt] leading-[1.7] text-muted">{lead}</p>}
@@ -49,7 +49,7 @@ export function Slide({
           <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${results.length}, minmax(0, 1fr))` }}>
             {results.map((r) => (
               <div key={r.label}>
-                <div className="text-[17pt] leading-tight font-bold tracking-tight">{r.value}</div>
+                <div className="text-[13pt] leading-tight font-bold tracking-tight">{r.value}</div>
                 <div className="mt-1 text-[8.5pt] leading-[1.45] text-white/65">{r.label}</div>
               </div>
             ))}
@@ -245,7 +245,7 @@ export function Stats({ items }: { items: { value: string; label: string; before
       {items.map((s) => (
         <div key={s.label} className="rounded-xl border border-line p-4">
           {s.before && <div className="font-mono text-[9pt] text-faint line-through decoration-faint/60">{s.before}</div>}
-          <div className="text-[19pt] leading-tight font-bold text-accent">{s.value}</div>
+          <div className="text-[14pt] leading-tight font-bold text-accent">{s.value}</div>
           <div className="mt-1 text-[9pt] leading-[1.45] text-muted">{s.label}</div>
         </div>
       ))}

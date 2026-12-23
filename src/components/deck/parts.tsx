@@ -15,21 +15,19 @@ export function Cover({ role, lead, intro, highlights, shots }: { role: string; 
     <section className="slide flex flex-col">
       <p className="text-[11pt] font-medium text-muted">{role}</p>
       {/* What I built, shown before anything is said about it. */}
-      <div className="mt-8 flex items-end gap-4 rounded-2xl bg-surface-2 px-6 pt-6">
+      <div className="mt-8 flex items-center justify-center gap-5 rounded-2xl bg-surface-2 px-6 py-5">
         {shots.map((sh) =>
           sh.phone ? (
-            <div key={sh.src} className="h-[58mm] w-[31mm] shrink-0 overflow-hidden">
-              <Phone src={sh.src} alt={sh.caption} className="w-full" />
-            </div>
+            <Phone key={sh.src} src={sh.src} alt={sh.caption} className="w-[22mm] shrink-0" />
           ) : (
-            <img key={sh.src} src={sh.src} alt={sh.caption} className={`h-[58mm] min-w-0 flex-1 rounded-t-xl border border-b-0 border-line object-cover ${sh.right ? "object-right" : "object-left-top"}`} />
+            <img key={sh.src} src={sh.src} alt={sh.caption} className="h-[46mm] w-auto rounded-lg border border-line" />
           ),
         )}
       </div>
       <p className="mt-2 text-[8pt] text-faint">{shots.map((sh) => sh.caption).join(" · ")}</p>
       <div className="flex-1" />
-      <h1 className="text-[44pt] leading-none font-bold tracking-tight">조성빈</h1>
-      <p className="mt-8 max-w-[150mm] text-[19pt] leading-[1.45] font-semibold tracking-tight">
+      <h1 className="text-[30pt] leading-none font-bold tracking-tight">조성빈</h1>
+      <p className="mt-6 max-w-[150mm] text-[15pt] leading-[1.45] font-semibold tracking-tight">
         {lead[0]}
         <span className="text-accent">{lead[1]}</span>
         {lead[2]}
@@ -45,7 +43,7 @@ export function Cover({ role, lead, intro, highlights, shots }: { role: string; 
       <div className="grid grid-cols-3 gap-3 border-t border-line pt-6">
         {highlights.map((h) => (
           <div key={h.label}>
-            <div className="text-[17pt] leading-tight font-bold text-accent">{h.value}</div>
+            <div className="text-[13pt] leading-tight font-bold text-accent">{h.value}</div>
             <div className="mt-1 text-[9pt] leading-[1.45] text-muted">{h.label}</div>
           </div>
         ))}
@@ -59,12 +57,12 @@ export type Strength = { title: string; body: string; where: string };
 export function Strengths({ lead, items, core, used }: { lead: string; items: Strength[]; core: string; used: string }) {
   return (
     <section className="slide flex flex-col">
-      <h2 className="max-w-[140mm] text-[24pt] leading-[1.35] font-bold tracking-tight">{lead}</h2>
+      <h2 className="max-w-[140mm] text-[17pt] leading-[1.4] font-bold tracking-tight">{lead}</h2>
       <div className="mt-14 grid grid-cols-2 gap-8">
         {items.map((s, i) => (
           <div key={s.title} className="border-t-2 border-fg pt-4">
             <p className="font-mono text-[8.5pt] text-faint">0{i + 1}</p>
-            <h3 className="mt-2 text-[14pt] leading-snug font-bold">{s.title}</h3>
+            <h3 className="mt-2 text-[12pt] leading-snug font-bold">{s.title}</h3>
             <p className="mt-3 text-[10.5pt] leading-[1.75] text-muted">{s.body}</p>
             <p className="mt-5 rounded-lg bg-surface-2 px-3.5 py-2.5 text-[9pt]">
               <span className="mr-2 font-semibold text-accent">관련 사례</span>
@@ -93,13 +91,13 @@ export type ContentsGroup = { name: string; note: string; items: { title: string
 export function Contents({ groups }: { groups: ContentsGroup[] }) {
   return (
     <section className="slide flex flex-col">
-      <h2 className="text-[24pt] leading-tight font-bold tracking-tight">목차</h2>
+      <h2 className="text-[17pt] leading-tight font-bold tracking-tight">목차</h2>
       <div className="mt-10 space-y-9">
         {groups.map((g, gi) => (
           <div key={g.name}>
             <div className="flex items-baseline gap-3 border-b-2 border-fg pb-2">
               <span className="font-mono text-[9pt] text-faint">0{gi + 1}</span>
-              <span className="text-[14pt] font-bold">{g.name}</span>
+              <span className="text-[12pt] font-bold">{g.name}</span>
               <span className="text-[9.5pt] text-faint">{g.note}</span>
             </div>
             <div className="grid grid-cols-2 gap-x-8">
@@ -120,17 +118,23 @@ export function Contents({ groups }: { groups: ContentsGroup[] }) {
 export function Timeline({ title, lead, items }: { title: string; lead: string; items: { p: Project; line: string; featured: boolean }[] }) {
   return (
     <section className="slide flex flex-col">
-      <h2 className="text-[24pt] leading-tight font-bold tracking-tight">{title}</h2>
+      <h2 className="text-[17pt] leading-tight font-bold tracking-tight">{title}</h2>
       <p className="mt-3 text-[11pt] text-muted">{lead}</p>
       <div className="mt-8 flex-1 divide-y divide-line border-y border-line">
         {items.map(({ p, line }) => {
           const img = p.cover ?? p.coverPhones?.[0];
           return (
             <div key={p.slug} className="grid grid-cols-[34mm_1fr] items-center gap-6 py-4">
-              {img ? <img src={img} alt="" className="h-[30mm] w-full rounded-lg border border-line object-cover object-top" /> : <span />}
+              {img ? (
+                <div className="flex h-[30mm] items-center justify-center rounded-lg bg-surface-2 p-1.5">
+                  <img src={img} alt="" className="max-h-full max-w-full rounded border border-line object-contain" />
+                </div>
+              ) : (
+                <span />
+              )}
               <div>
                 <div className="flex items-baseline gap-3">
-                  <span className="text-[14pt] font-bold whitespace-nowrap">{p.name}</span>
+                  <span className="text-[12pt] font-bold whitespace-nowrap">{p.name}</span>
                   <span className="font-mono text-[8.5pt] whitespace-nowrap text-accent">{p.period}</span>
                   <span className="text-[8.5pt] text-faint">{p.team}</span>
                 </div>
@@ -150,7 +154,9 @@ export function Timeline({ title, lead, items }: { title: string; lead: string; 
 /** First page of a project: what it is, who did what, a screen, and what the following pages cover. */
 export function ProjectIntro({ no, p, what, did, team, next }: { no: number; p: Project; what: string; did: string; team?: string; next: { title: string; note: string }[] }) {
   const phones = p.gallery?.filter((g) => g.phone).slice(0, 3) ?? [];
-  const wide = p.gallery?.find((g) => !g.phone);
+  const shot = p.gallery?.find((g) => !g.phone);
+  // The video poster shows the operating screen and the real machine side by side; prefer it when there is one.
+  const wide = p.video ? { src: p.video.poster, caption: "왼쪽은 웹 운전 화면, 오른쪽은 같은 시각에 찍은 실제 장비입니다." } : shot;
   const meta = [
     { k: "기간", v: p.cardAward ? `${p.period} · ${p.cardAward}` : p.period },
     { k: "팀", v: team ?? p.team },
@@ -162,8 +168,8 @@ export function ProjectIntro({ no, p, what, did, team, next }: { no: number; p: 
       <span className="text-[10pt] text-faint">프로젝트 0{no}</span>
       <div className={`mt-8 grid gap-8 ${phones.length ? "grid-cols-[1fr_auto]" : ""}`}>
         <div>
-          <h1 className="text-[34pt] leading-none font-bold tracking-tight">{p.name}</h1>
-          <p className="mt-4 text-[14pt] leading-snug font-medium">{p.headline}</p>
+          <h1 className="text-[24pt] leading-none font-bold tracking-tight">{p.name}</h1>
+          <p className="mt-3 text-[12pt] leading-snug font-medium">{p.headline}</p>
           <p className="mt-5 text-[11pt] leading-[1.75] text-muted">{what}</p>
         </div>
         {phones.length > 0 && (
@@ -176,7 +182,9 @@ export function ProjectIntro({ no, p, what, did, team, next }: { no: number; p: 
       </div>
       {!phones.length && wide && (
         <figure className="mt-7">
-          <img src={wide.src} alt={wide.caption} className="h-[46mm] w-full rounded-xl border border-line object-cover object-top" />
+          <div className="flex justify-center rounded-xl bg-surface-2 p-3">
+            <img src={wide.src} alt={wide.caption} className="max-h-[60mm] w-auto max-w-full rounded-lg border border-line" />
+          </div>
           <figcaption className="mt-1.5 text-[8.5pt] text-faint">{wide.caption}</figcaption>
         </figure>
       )}
@@ -295,7 +303,11 @@ export function BriefProject({ p, points }: { p: Project; points: ReactNode[] })
   const wide = p.gallery?.find((g) => !g.phone);
   return (
     <Slide kicker="그 밖의 프로젝트" title={p.name} lead={`${p.headline}. ${p.tagline}.`}>
-      {wide && <img src={wide.src} alt={wide.caption} className="h-[40mm] w-full rounded-xl border border-line object-cover object-top" />}
+      {wide && (
+        <div className="flex justify-center rounded-xl bg-surface-2 p-3">
+          <img src={wide.src} alt={wide.caption} className="max-h-[50mm] w-auto max-w-full rounded-lg border border-line" />
+        </div>
+      )}
       <dl className="divide-y divide-line border-y border-line text-[10.5pt]">
         {[
           { k: "기간", v: p.period },
@@ -322,7 +334,7 @@ export function BriefProject({ p, points }: { p: Project; points: ReactNode[] })
 export function Closing({ stack, awards, credentials }: { stack: { group: string; items: string }[]; awards: { name: string; note: string; date: string }[]; credentials: { name: string; issuer: string; date: string }[] }) {
   return (
     <section className="slide flex flex-col">
-      <h2 className="text-[24pt] leading-tight font-bold tracking-tight">기술 · 수상 · 자격</h2>
+      <h2 className="text-[17pt] leading-tight font-bold tracking-tight">기술 · 수상 · 자격</h2>
       <div className="mt-6">
         <p className="mb-2 text-[9pt] font-medium text-faint">기술</p>
         <dl className="divide-y divide-line border-y border-line text-[10pt]">

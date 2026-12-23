@@ -72,13 +72,13 @@ export default function Home() {
       <section className="pt-14 pb-16 sm:pt-20">
         <div>
           <p className="text-sm font-medium text-muted">조성빈 · Backend · Product Engineer</p>
-          <h1 className="mt-4 text-4xl leading-[1.2] font-bold tracking-tight sm:text-[3.25rem]">
+          <h1 className="mt-4 text-3xl leading-[1.25] font-bold tracking-tight sm:text-[2.5rem]">
             백엔드부터 화면과 배포까지,
             <br />
             서비스를 <span className="text-accent">끝까지</span> 만듭니다.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            문제를 재현하고, 방법을 비교해 고른 뒤, 결과를 숫자로 남깁니다.
+            느린 원인은 끝까지 찾고, 줄일 수 없는 시간은 기다리지 않게 만듭니다.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3 text-sm font-medium">
             <Link href="/#projects" className="rounded-md bg-fg px-4 py-2.5 text-white transition hover:bg-fg/85">
@@ -118,7 +118,7 @@ export default function Home() {
                 href={`/projects/${p.slug}/`}
                 className="card group grid overflow-hidden transition hover:border-fg/30 hover:shadow-lg hover:shadow-stone-300/40 lg:grid-cols-[24rem_1fr]"
               >
-                <div className="h-56 overflow-hidden border-b border-line lg:h-full lg:min-h-72 lg:border-r lg:border-b-0">
+                <div className="h-72 overflow-hidden border-b border-line lg:h-full lg:min-h-[23rem] lg:border-r lg:border-b-0">
                   <ProjectCover p={p} />
                 </div>
                 <div className="flex flex-col p-6 sm:p-8">
@@ -126,8 +126,8 @@ export default function Home() {
                     <span>{p.team}</span>
                     <span className="font-mono">{p.period}</span>
                   </div>
-                  <h3 className="mt-2 text-3xl font-bold tracking-tight group-hover:text-accent">{p.name}</h3>
-                  <p className="mt-2 text-lg leading-snug text-muted">{p.headline}</p>
+                  <h3 className="mt-2 text-2xl font-bold tracking-tight group-hover:text-accent">{p.name}</h3>
+                  <p className="mt-1.5 text-base leading-snug text-muted">{p.headline}</p>
 
                   {p.cardAward && (
                     <p className="mt-4 inline-flex w-fit items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-sm font-semibold text-amber-900">

@@ -536,7 +536,7 @@ export const projects: Project[] = [
       { label: "전체 공정 영상 (45초)", href: "https://ricky00-dev.github.io/videos/mask-aligner-process.mp4" },
       { label: "정렬 시연 영상 (36초)", href: "https://github.com/dku-signal/mask-aligner-vision/raw/main/docs/media/alignment-demo-v4.mp4" },
     ],
-    cover: "/images/mask/align-v4.jpg",
+    cover: "/images/mask/process-poster.jpg",
     coverVideo: "/videos/mask-aligner-cover.mp4",
     video: {
       src: "/videos/mask-aligner-process.mp4",

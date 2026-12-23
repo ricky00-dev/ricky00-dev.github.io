@@ -45,7 +45,7 @@ type Edition = {
 
 const S = {
   compare: {
-    title: "재현하고, 방법을 비교해 고릅니다",
+    title: "느린 원인을 끝까지 찾습니다",
     body: "두 글자 검색이 느린 원인을 운영 DB의 실행 계획으로 확인하고, 세 가지 방법을 같은 평가 세트로 비교해 골랐습니다. 부하 테스트에서 서버가 멈췄을 때는 GC와 스왑 두 가설을 기록과 대조해 하나를 기각했습니다.",
     where: "Keepsa 두 글자 검색 · 불앤베어 부하 테스트",
   },
@@ -95,7 +95,7 @@ const editions: Edition[] = [
       { value: "132px → 0.37px", label: "실장비 X·Y 정렬 오차 (Mask Aligner)" },
     ],
     shots: [SHOT.keepsaMap, SHOT.bnbDebate, SHOT.mask],
-    strengthsLead: "문제를 재현하고, 방법을 비교해 고른 뒤, 결과를 숫자로 남깁니다.",
+    strengthsLead: "느린 원인은 끝까지 찾고, 줄일 수 없는 시간은 기다리지 않게 만듭니다.",
     strengths: [S.compare, S.slow],
     core: CORE,
     used: "React · TypeScript · Flutter · OpenCV · YOLO · Arduino · GitHub Actions · Testcontainers",
@@ -110,7 +110,7 @@ const editions: Edition[] = [
   {
     slug: "backend",
     role: "Backend Engineer",
-    lead: ["재현하고, 비교하고, ", "숫자로 확인", "합니다."],
+    lead: ["느린 원인을 ", "끝까지 찾아", " 고치는 백엔드 개발자입니다."],
     intro:
       "Spring Boot와 FastAPI로 API를 만들고, 운영 서버에 올려 직접 운영했습니다. 위치 기반 서비스 Keepsa에 원년멤버로 합류해 백엔드를 맡고 있고, 졸업 전시 프로젝트 불앤베어로 캡스톤 페스티벌 장려상을 받았습니다.",
     highlights: [
@@ -119,7 +119,7 @@ const editions: Edition[] = [
       { value: "6 → 1건", label: "같은 종목 동시 요청의 토론 생성 (불앤베어)" },
     ],
     shots: [SHOT.bnbHome, SHOT.bnbDebate, SHOT.keepsaMap, SHOT.keepsaSearch],
-    strengthsLead: "문제를 재현하고, 방법을 비교해 고른 뒤, 결과를 숫자로 남깁니다.",
+    strengthsLead: "느린 원인은 끝까지 찾고, 줄일 수 없는 시간은 기다리지 않게 만듭니다.",
     strengths: [S.compare, S.slow],
     core: CORE,
     used: "React · TypeScript · Flutter · GitHub Actions · Testcontainers · Flyway · Nginx · Caddy",
