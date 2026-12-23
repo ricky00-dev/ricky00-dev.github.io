@@ -32,7 +32,9 @@ function Full({ kicker, title, lead, children, foot }: { kicker?: string; title:
         </div>
         {lead && <p className="pb-1 text-[11pt] leading-[1.7] text-muted">{lead}</p>}
       </div>
-      <div className="flex flex-1 flex-col justify-center py-6">{children}</div>
+      <div className="my-5 flex min-h-0 flex-1 flex-col justify-center">
+        <div data-fit>{children}</div>
+      </div>
       {foot}
     </section>
   );
@@ -81,9 +83,10 @@ export function Cover({ role, lead, intro, highlights, shots }: { role: string; 
       }
     >
       {/* What I built, shown whole. */}
-      <div className="flex h-full flex-col items-center justify-center gap-5 rounded-2xl bg-surface-2 p-6">
+      <div className="relative flex h-full items-center justify-center rounded-2xl bg-surface-2 px-6 py-9">
+        <div data-fit className="flex flex-col items-center gap-5">
         {wides.map((sh) => (
-          <img key={sh.src} src={sh.src} alt={sh.caption} className="max-h-[70mm] w-auto max-w-full rounded-lg border border-line" />
+          <img key={sh.src} src={sh.src} alt={sh.caption} className="h-[62mm] w-auto rounded-lg border border-line" />
         ))}
         {phones.length > 0 && (
           <div className="flex items-start justify-center gap-4">
@@ -92,7 +95,8 @@ export function Cover({ role, lead, intro, highlights, shots }: { role: string; 
             ))}
           </div>
         )}
-        <p className="text-[8pt] text-faint">{shots.map((sh) => sh.caption).join(" · ")}</p>
+        </div>
+        <p className="absolute inset-x-0 bottom-3 text-center text-[8pt] text-faint">{shots.map((sh) => sh.caption).join(" · ")}</p>
       </div>
     </Split>
   );

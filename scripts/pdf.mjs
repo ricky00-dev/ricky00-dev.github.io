@@ -38,9 +38,14 @@ const { port } = server.address();
 
 const browser = await chromium.launch({ channel: "chrome" });
 try {
-  const page = await browser.newPage();
+  // Landscape decks size their content with script before printing, so the page is laid out
+  // exactly as it will print: print media, and a viewport as wide as the printable area (310.67mm).
+  const deck = route.startsWith("print/deck");
+  const page = await browser.newPage(deck ? { viewport: { width: 1174, height: 900 } } : {});
+  if (deck) await page.emulateMedia({ media: "print" });
   await page.goto(`http://localhost:${port}/${route}/`, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
+  if (deck) await page.waitForFunction(() => document.documentElement.dataset.fitted === "1");
   if (flag === "nocontact") {
     await page.evaluate(() => document.querySelectorAll('a[href^="mailto:"]').forEach((a) => a.remove()));
   }

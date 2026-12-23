@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { D, type Deck } from "@/components/deck";
 import { wideStyles } from "@/components/deck/kit";
+import { Fit } from "@/components/deck/Fit";
 import { BriefProject, Closing, Contents, Cover, type CoverShot, ProjectIntro, Summary, Strengths, Timeline, type ContentsGroup, type Strength } from "@/components/deck/parts";
 import { getProject, type Project } from "@/content/projects";
 
@@ -223,6 +224,7 @@ export default async function Page({ params }: { params: Promise<{ edition: stri
   return (
     <div className="print-doc bg-white text-fg">
       <style>{wideStyles}</style>
+      <Fit />
       <Cover role={e.role} lead={e.lead} intro={e.intro} highlights={e.highlights} shots={e.shots} />
       <Strengths lead={e.strengthsLead} items={e.strengths} core={e.core} used={e.used} />
       <Contents groups={groups} />

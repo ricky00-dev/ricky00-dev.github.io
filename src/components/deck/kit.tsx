@@ -310,12 +310,14 @@ export const deckStyles = `
 
 /** Landscape 16:9 pages: title, number, lead and conclusion in a left column, the diagrams on the right. */
 export const wideStyles = `
-  @page { size: 338.67mm 190.5mm; margin: 13mm 9mm 14mm; }
+  @page { size: 338.67mm 190.5mm; margin: 12mm 14mm 13mm; }
   body > header, body > footer { display: none !important; }
   html, body { background: white !important; }
+  /* The site wrapper would keep 25mm side margins; the page margin is enough. */
+  body > div { max-width: none !important; padding: 0 !important; }
   .print-doc { -webkit-print-color-adjust: exact; print-color-adjust: exact; max-width: none; }
   .print-doc * { box-shadow: none !important; filter: none !important; }
-  .slide { display: grid !important; grid-template-columns: 86mm minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 12mm; height: 162mm; break-after: page; overflow: hidden; }
+  .slide { display: grid !important; grid-template-columns: 86mm minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 12mm; height: 164mm; break-after: page; overflow: hidden; }
   .print-doc > .slide:last-child { break-after: auto; }
   .slide-head { grid-column: 1; grid-row: 1; }
   .slide-foot { grid-column: 1; grid-row: 2; align-self: end; }
@@ -326,7 +328,10 @@ export const wideStyles = `
   .slide-hero > div:first-child > div:nth-last-child(2) { font-size: 26pt; }
   .slide-lead { align-self: stretch !important; border-left: 0 !important; padding-left: 0 !important; }
   .slide-lead-plain { margin-top: 7mm !important; }
-  .slide-results[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; row-gap: 3mm; }
+  /* In the narrow left column the result numbers read better as rows: number, then what it is. */
+  .slide-results { grid-template-columns: 1fr !important; row-gap: 2.5mm; }
+  .slide-results > div { display: grid; grid-template-columns: 27mm minmax(0, 1fr); column-gap: 3mm; align-items: baseline; }
+  .slide-results > div > div:last-child { margin-top: 0; }
   .slide.full { display: flex !important; flex-direction: column; }
   .slide.cover { grid-template-columns: minmax(0, 1fr) 132mm; }
   .slide.cover .slide-body { align-self: stretch; }
