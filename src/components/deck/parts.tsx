@@ -21,6 +21,23 @@ function Split({ head, foot, children, className = "" }: { head: ReactNode; foot
   );
 }
 
+/** Landscape page that uses the whole width: a header row, the content, and an optional footer row. */
+function Full({ kicker, title, lead, children, foot }: { kicker?: string; title: ReactNode; lead?: ReactNode; children: ReactNode; foot?: ReactNode }) {
+  return (
+    <section className="slide full">
+      <div className={lead ? "grid grid-cols-[1fr_1.1fr] items-end gap-12" : ""}>
+        <div>
+          {kicker && <p className="mb-2 text-[10pt] text-faint">{kicker}</p>}
+          <h2 className="text-[21pt] leading-[1.35] font-bold tracking-tight">{title}</h2>
+        </div>
+        {lead && <p className="pb-1 text-[11pt] leading-[1.7] text-muted">{lead}</p>}
+      </div>
+      <div className="flex flex-1 flex-col justify-center py-6">{children}</div>
+      {foot}
+    </section>
+  );
+}
+
 const PageTitle = ({ kicker, title }: { kicker?: string; title: string }) => (
   <div className="slide-title flex">
     {kicker && <span className="text-[10pt] text-faint">{kicker}</span>}
@@ -85,40 +102,36 @@ export type Strength = { title: string; body: string; where: string };
 
 export function Strengths({ lead, items, core, used }: { lead: string; items: Strength[]; core: string; used: string }) {
   return (
-    <Split
-      head={
-        <>
-          <p className="text-[10pt] text-faint">일하는 방식</p>
-          <h2 className="mt-3 text-[19pt] leading-[1.4] font-bold tracking-tight">{lead}</h2>
-        </>
-      }
+    <Full
+      kicker="일하는 방식"
+      title={lead}
       foot={
-        <dl className="divide-y divide-line border-y border-line text-[9.5pt]">
-          <div className="py-2.5">
+        <dl className="grid grid-cols-2 gap-12 border-t border-line pt-4 text-[10pt]">
+          <div className="grid grid-cols-[22mm_1fr] gap-3">
             <dt className="text-faint">주력 기술</dt>
-            <dd className="mt-1 font-medium">{core}</dd>
+            <dd className="font-medium">{core}</dd>
           </div>
-          <div className="py-2.5">
+          <div className="grid grid-cols-[22mm_1fr] gap-3">
             <dt className="text-faint">사용 경험</dt>
-            <dd className="mt-1 text-muted">{used}</dd>
+            <dd className="text-muted">{used}</dd>
           </div>
         </dl>
       }
     >
-      <div className="grid grid-cols-2 gap-8">
+      <div className="grid grid-cols-2 gap-12">
         {items.map((s, i) => (
-          <div key={s.title} className="border-t-2 border-fg pt-4">
-            <p className="font-mono text-[8.5pt] text-faint">0{i + 1}</p>
-            <h3 className="mt-2 text-[13pt] leading-snug font-bold">{s.title}</h3>
-            <p className="mt-3 text-[10.5pt] leading-[1.8] text-muted">{s.body}</p>
-            <p className="mt-5 rounded-lg bg-surface-2 px-3.5 py-2.5 text-[9pt]">
+          <div key={s.title} className="border-t-2 border-fg pt-5">
+            <p className="font-mono text-[9pt] text-faint">0{i + 1}</p>
+            <h3 className="mt-2 text-[17pt] leading-snug font-bold">{s.title}</h3>
+            <p className="mt-4 text-[12.5pt] leading-[1.8] text-muted">{s.body}</p>
+            <p className="mt-6 rounded-lg bg-surface-2 px-4 py-3 text-[11pt]">
               <span className="mr-2 font-semibold text-accent">관련 사례</span>
               {s.where}
             </p>
           </div>
         ))}
       </div>
-    </Split>
+    </Full>
   );
 }
 
@@ -126,25 +139,25 @@ export type ContentsGroup = { name: string; note: string; items: { title: string
 
 export function Contents({ groups }: { groups: ContentsGroup[] }) {
   return (
-    <Split head={<PageTitle title="목차" />}>
-      <div className="grid grid-cols-2 gap-x-12 gap-y-12">
+    <Full title="목차">
+      <div className="grid gap-10" style={{ gridTemplateColumns: `repeat(${groups.length}, minmax(0, 1fr))` }}>
         {groups.map((g, gi) => (
           <div key={g.name}>
-            <div className="flex items-baseline gap-3 border-b-2 border-fg pb-2">
-              <span className="font-mono text-[9pt] text-faint">0{gi + 1}</span>
-              <span className="text-[16pt] font-bold whitespace-nowrap">{g.name}</span>
+            <p className="font-mono text-[10pt] text-accent">0{gi + 1}</p>
+            <div className="mt-1 border-b-2 border-fg pb-3 text-[18pt] font-bold whitespace-nowrap">{g.name}</div>
+            <p className="mt-3 text-[9.5pt] leading-[1.5] text-faint">{g.note}</p>
+            <div className="mt-3">
+              {g.items.map((it) => (
+                <div key={it.title} className="border-t border-line py-3.5">
+                  <div className="text-[12pt] font-semibold">{it.title}</div>
+                  <div className="mt-1 text-[10pt] leading-[1.5] text-muted">{it.note}</div>
+                </div>
+              ))}
             </div>
-            <p className="mt-2 text-[9.5pt] text-faint">{g.note}</p>
-            {g.items.map((it) => (
-              <div key={it.title} className="border-b border-line py-3">
-                <div className="text-[12pt] font-semibold">{it.title}</div>
-                <div className="mt-1 text-[10pt] leading-[1.5] text-muted">{it.note}</div>
-              </div>
-            ))}
           </div>
         ))}
       </div>
-    </Split>
+    </Full>
   );
 }
 
@@ -255,36 +268,42 @@ const plain = (s: string) => s.replace(/\*\*/g, "");
 export function Summary({ p, cases, also, limit = 8 }: { p: Project; cases: Case[]; also?: string[]; limit?: number }) {
   const rest = (also ?? p.alsoDid).slice(0, limit);
   return (
-    <Slide kicker={p.name} title="그 밖에 한 일" lead="길게 적지 않은 작업입니다. 전체 목록과 PR 번호는 사이트에 있습니다.">
-      {cases.length > 0 && (
-        <div className="grid grid-cols-2 gap-3">
-          {cases.map((c) => (
-            <div key={c.title} className="rounded-xl border border-line p-4">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[10.5pt] font-bold">{c.title}</span>
-                <span className="shrink-0 font-mono text-[7.5pt] text-faint">{c.refs}</span>
+    <Full
+      kicker={p.name}
+      title="그 밖에 한 일"
+      lead="길게 적지 않은 작업입니다. 전체 목록과 PR 번호는 사이트에 있습니다."
+      foot={
+        <p className="text-[9pt] text-faint">
+          전체: <a href={`${SITE}/projects/${p.slug}/`} className="text-accent">{`ricky00-dev.github.io/projects/${p.slug}`}</a>
+        </p>
+      }
+    >
+      <div className="space-y-5">
+        {cases.length > 0 && (
+          <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${Math.min(cases.length, 4)}, minmax(0, 1fr))` }}>
+            {cases.map((c) => (
+              <div key={c.title} className="rounded-xl border border-line p-5">
+                <div className="font-mono text-[7.5pt] text-faint">{c.refs}</div>
+                <div className="mt-1.5 text-[12.5pt] leading-snug font-bold">{c.title}</div>
+                <p className="mt-2.5 text-[10.5pt] leading-[1.65] text-muted">{plain(c.result)}</p>
               </div>
-              <p className="mt-1.5 text-[9pt] leading-[1.55] text-muted">{plain(c.result)}</p>
-            </div>
-          ))}
-        </div>
-      )}
-      {rest.length > 0 && (
-        <Panel>
-          <ul className="columns-2 gap-8 text-[9pt] leading-[1.55] text-muted [&>li]:mb-1.5 [&>li]:break-inside-avoid">
-            {rest.map((t) => (
-              <li key={t} className="flex gap-1.5">
-                <span className="text-faint">·</span>
-                <span>{t}</span>
-              </li>
             ))}
-          </ul>
-        </Panel>
-      )}
-      <p className="text-[9pt] text-faint">
-        전체: <a href={`${SITE}/projects/${p.slug}/`} className="text-accent">{`ricky00-dev.github.io/projects/${p.slug}`}</a>
-      </p>
-    </Slide>
+          </div>
+        )}
+        {rest.length > 0 && (
+          <Panel>
+            <ul className="columns-3 gap-10 text-[10.5pt] leading-[1.6] text-muted [&>li]:mb-2 [&>li]:break-inside-avoid">
+              {rest.map((t) => (
+                <li key={t} className="flex gap-1.5">
+                  <span className="text-faint">·</span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        )}
+      </div>
+    </Full>
   );
 }
 
@@ -342,56 +361,62 @@ export function CaseSlide({ kicker, c, why, cost, cond }: { kicker: string; c: C
 export function BriefProject({ p, points }: { p: Project; points: ReactNode[] }) {
   const wide = p.gallery?.find((g) => !g.phone);
   return (
-    <Slide kicker="그 밖의 프로젝트" title={p.name} lead={`${p.headline}. ${p.tagline}.`}>
-      <div className="grid grid-cols-[1fr_1.15fr] items-center gap-6">
-      {wide && (
-        <div className="flex justify-center rounded-xl bg-surface-2 p-3">
-          <img src={wide.src} alt={wide.caption} className="max-h-[50mm] w-auto max-w-full rounded-lg border border-line" />
-        </div>
-      )}
-      <dl className="divide-y divide-line border-y border-line text-[10.5pt]">
-        {[
-          { k: "기간", v: p.period },
-          { k: "팀", v: p.team },
-          { k: "담당", v: p.contribution },
-          { k: "성과", v: <Rich text={p.outcome} /> },
-        ].map((m) => (
-          <div key={m.k} className="grid grid-cols-[22mm_1fr] gap-4 py-2.5">
-            <dt className="text-faint">{m.k}</dt>
-            <dd>{m.v}</dd>
+    <Full
+      kicker="그 밖의 프로젝트"
+      title={p.name}
+      lead={`${p.headline}. ${p.tagline}.`}
+      foot={
+        <p className="text-[9pt] text-faint">
+          자세히: <a href={`${SITE}/projects/${p.slug}/`} className="text-accent">{`ricky00-dev.github.io/projects/${p.slug}`}</a>
+        </p>
+      }
+    >
+      <div className="grid grid-cols-[0.9fr_1fr_1.15fr] items-start gap-8">
+        {wide && (
+          <div className="flex justify-center rounded-xl bg-surface-2 p-3">
+            <img src={wide.src} alt={wide.caption} className="max-h-[70mm] w-auto max-w-full rounded-lg border border-line" />
           </div>
-        ))}
-      </dl>
+        )}
+        <dl className="divide-y divide-line border-y border-line text-[10pt]">
+          {[
+            { k: "기간", v: p.period },
+            { k: "팀", v: p.team },
+            { k: "담당", v: p.contribution },
+            { k: "성과", v: <Rich text={p.outcome} /> },
+          ].map((m) => (
+            <div key={m.k} className="grid grid-cols-[14mm_1fr] gap-3 py-2.5">
+              <dt className="text-faint">{m.k}</dt>
+              <dd className="leading-[1.6]">{m.v}</dd>
+            </div>
+          ))}
+        </dl>
+        <Panel label="주요 작업">
+          <Bullets items={points} />
+        </Panel>
       </div>
-      <Panel label="주요 작업">
-        <Bullets items={points} />
-      </Panel>
-      <p className="text-[9pt] text-faint">
-        자세히: <a href={`${SITE}/projects/${p.slug}/`} className="text-accent">{`ricky00-dev.github.io/projects/${p.slug}`}</a>
-      </p>
-    </Slide>
+    </Full>
   );
 }
 
 export function Closing({ stack, awards, credentials }: { stack: { group: string; items: string }[]; awards: { name: string; note: string; date: string }[]; credentials: { name: string; issuer: string; date: string }[] }) {
   return (
-    <Split
-      head={<PageTitle title="기술 · 수상 · 자격" />}
+    <Full
+      title="기술 · 수상 · 자격"
       foot={
-        <div className="rounded-xl bg-surface-2 p-4">
+        <div className="flex items-baseline justify-between gap-6 rounded-xl bg-surface-2 px-5 py-4">
           <p className="text-[12pt] font-bold">읽어 주셔서 감사합니다.</p>
-          <div className="mt-3 space-y-1 text-[10pt]">
-            <a href="mailto:comicricky20@gmail.com" className="block text-accent">comicricky20@gmail.com</a>
-            <a href="https://github.com/ricky00-dev" className="block text-accent">github.com/ricky00-dev</a>
-            <a href={SITE} className="block text-accent">ricky00-dev.github.io</a>
+          <div className="flex flex-wrap gap-x-6 text-[10.5pt]">
+            <a href="mailto:comicricky20@gmail.com" className="text-accent">comicricky20@gmail.com</a>
+            <a href="https://github.com/ricky00-dev" className="text-accent">github.com/ricky00-dev</a>
+            <a href={SITE} className="text-accent">ricky00-dev.github.io</a>
           </div>
         </div>
       }
     >
-      <div className="grid grid-cols-[1.15fr_1fr] gap-8">
+      <div className="grid grid-cols-[1.25fr_1fr_1fr] gap-10">
         <div>
-          <p className="mb-2 text-[9pt] font-medium text-faint">기술</p>
-          <dl className="divide-y divide-line border-y border-line text-[9.5pt]">
+          <p className="mb-2 text-[9.5pt] font-medium text-faint">기술</p>
+          <dl className="divide-y divide-line border-y border-line text-[10pt]">
             {stack.map((s) => (
               <div key={s.group} className="grid grid-cols-[30mm_1fr] gap-3 py-2">
                 <dt className="text-faint">{s.group}</dt>
@@ -400,36 +425,33 @@ export function Closing({ stack, awards, credentials }: { stack: { group: string
             ))}
           </dl>
         </div>
-        <div className="space-y-6">
-          <div>
-            <p className="mb-2 text-[9pt] font-medium text-faint">수상</p>
-            <div className="divide-y divide-line border-y border-line">
-              {awards.map((a) => (
-                <div key={a.name} className="py-2.5">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-[10pt] font-semibold">{a.name}</span>
-                    <span className="shrink-0 font-mono text-[8.5pt] text-faint">{a.date}</span>
-                  </div>
-                  <div className="mt-0.5 text-[9pt] text-muted">{a.note}</div>
-                </div>
-              ))}
-            </div>
+        <div>
+          <p className="mb-2 text-[9.5pt] font-medium text-faint">수상</p>
+          <div className="divide-y divide-line border-y border-line">
+            {awards.map((a) => (
+              <div key={a.name} className="py-3">
+                <div className="font-mono text-[8.5pt] text-accent">{a.date}</div>
+                <div className="mt-1 text-[11pt] leading-snug font-semibold">{a.name}</div>
+                <div className="mt-1 text-[9.5pt] text-muted">{a.note}</div>
+              </div>
+            ))}
           </div>
-          <div>
-            <p className="mb-2 text-[9pt] font-medium text-faint">자격증 · 어학</p>
-            <div className="divide-y divide-line border-y border-line">
-              {credentials.map((c) => (
-                <div key={c.name} className="flex items-baseline justify-between gap-3 py-2">
-                  <span className="text-[10pt]">
-                    <span className="font-semibold">{c.name}</span> <span className="text-[9pt] text-faint">· {c.issuer}</span>
-                  </span>
-                  <span className="shrink-0 font-mono text-[8.5pt] text-faint">{c.date}</span>
-                </div>
-              ))}
-            </div>
+        </div>
+        <div>
+          <p className="mb-2 text-[9.5pt] font-medium text-faint">자격증 · 어학</p>
+          <div className="divide-y divide-line border-y border-line">
+            {credentials.map((c) => (
+              <div key={c.name} className="flex items-baseline justify-between gap-3 py-3">
+                <span>
+                  <span className="text-[11pt] font-semibold">{c.name}</span>
+                  <span className="block text-[9pt] text-faint">{c.issuer}</span>
+                </span>
+                <span className="shrink-0 font-mono text-[8.5pt] text-faint">{c.date}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
-    </Split>
+    </Full>
   );
 }

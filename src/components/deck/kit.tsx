@@ -327,6 +327,7 @@ export const wideStyles = `
   .slide-lead { align-self: stretch !important; border-left: 0 !important; padding-left: 0 !important; }
   .slide-lead-plain { margin-top: 7mm !important; }
   .slide-results[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; row-gap: 3mm; }
+  .slide.full { display: flex !important; flex-direction: column; }
   .slide.cover { grid-template-columns: minmax(0, 1fr) 132mm; }
   .slide.cover .slide-body { align-self: stretch; }
 `;
