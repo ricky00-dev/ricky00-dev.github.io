@@ -34,15 +34,15 @@ export function Fit() {
           const head = slide.querySelector<HTMLElement>(":scope > .slide-head");
           const foot = slide.querySelector<HTMLElement>(":scope > .slide-foot");
           const body = slide.querySelector<HTMLElement>(":scope > .slide-body");
-          if (head && foot) grow([head, foot], () => h(head) + h(foot) + 5 * MM <= page && !wide(head) && !wide(foot), 1.3);
-          if (body && !slide.classList.contains("cover")) grow([body], () => h(body) <= page && !wide(body), 1.5);
+          if (head && foot) grow([head, foot], () => h(head) + h(foot) + 5 * MM <= page && !wide(head) && !wide(foot), 1.2);
+          if (body && !slide.classList.contains("cover")) grow([body], () => h(body) <= page && !wide(body), 1.35);
         }
         slide.querySelectorAll<HTMLElement>("[data-fit]").forEach((el) => {
           const box = el.parentElement!;
           const cs = getComputedStyle(box);
           const availH = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
           const availW = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-          grow([el], () => h(el) <= availH && el.getBoundingClientRect().width <= availW + 1 && !wide(el), 1.7);
+          grow([el], () => h(el) <= availH && el.getBoundingClientRect().width <= availW + 1 && !wide(el), 1.25);
         });
       });
       document.documentElement.dataset.fitted = "1";
