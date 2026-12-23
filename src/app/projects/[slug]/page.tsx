@@ -51,7 +51,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       .filter(({ c }) => !covered.has(c.title))
       .map(({ c, i }) => ({ id: `case-${i + 1}`, label: c.title, ref: c.refs.split(" · ")[0].replace("PR ", "") })),
     { id: "also", label: "그 밖에 한 일" },
-    { id: "retro", label: "회고" },
+    { id: "retro", label: "결과와 배운 점" },
   ];
 
   const meta = [
@@ -265,12 +265,13 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </section>
 
           <section>
-            <Heading id="retro" title="회고" />
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <Heading id="retro" title="결과와 배운 점" />
+            <p className="mt-6 text-xl leading-snug font-bold tracking-tight sm:text-2xl">{p.takeaway}</p>
+            <div className="mt-6 space-y-5 border-l-2 border-line pl-5">
               {p.retro.map((r) => (
-                <div key={r.title} className="card p-5">
+                <div key={r.title}>
                   <h3 className="font-semibold">{r.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{r.body}</p>
+                  <p className="mt-1.5 leading-relaxed text-muted">{r.body}</p>
                 </div>
               ))}
             </div>

@@ -42,6 +42,8 @@ export type Project = {
   summary: string;
   cases: Case[];
   alsoDid: string[];
+  /** One sentence the reader should leave with; shown above the retro items. */
+  takeaway: string;
   retro: { title: string; body: string }[];
 };
 
@@ -291,6 +293,7 @@ export const projects: Project[] = [
       "검색 상세가 열린 채 다른 핀을 누르면 상세가 바뀌지 않던 응답 경합 버그 수정, 회귀 테스트 추가 (PR #272)",
       "홈 검색과 자동완성 기준점을 GPS 대신 지금 보고 있는 지도 가운데로 변경 (PR #274)",
     ],
+    takeaway: "빠르게 만드는 것보다, 사용자가 무엇을 먼저 보는지 아는 일이 먼저였습니다.",
     retro: [
       {
         title: "베타에서 실패를 인정하고 다시 만들기",
@@ -509,6 +512,7 @@ export const projects: Project[] = [
       "HTTPS 프록시 뒤에서 나던 CORS 403 수정 (PR #59)",
       "Docker Compose와 Caddy로 EC2 배포 (PR #10)",
     ],
+    takeaway: "결과가 좋아 보일수록, 어디까지 말할 수 있는지를 먼저 정했습니다.",
     retro: [
       {
         title: "토론 AI가 가장 높았지만, 증명이라고 하지는 않았다",
@@ -666,6 +670,7 @@ export const projects: Project[] = [
       "윈도우 장비 PC에서 카메라 번호가 엇갈리고 USB 대역폭이 부족하던 문제 수정 (PR #12)",
       "시스템 아키텍처 그림, 키 인식 단계별 화면, 시연 영상 정리 (PR #8 · #13 · #14)",
     ],
+    takeaway: "인식률을 올리는 일과 정확히 맞추는 일은 다른 문제였습니다.",
     retro: [
       {
         title: "픽셀은 맞췄지만 마이크로미터는 모른다",
@@ -807,6 +812,7 @@ export const projects: Project[] = [
       "미니앱 심사 흐름: 테스트 번들 링크 발급과 상태 전이 (PR #7 · #26 · #36 · #38)",
       "아이콘과 앱 버전 업로드 API (PR #46 · #47)",
     ],
+    takeaway: "코드만 바꾸고 DB를 그대로 두면 운영에서 터진다는 것을 장애로 배웠습니다.",
     retro: [
       {
         title: "enum 하나가 만든 운영 장애",
