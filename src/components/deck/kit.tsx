@@ -27,26 +27,29 @@ export function Slide({
 }) {
   return (
     <section className="slide flex flex-col">
-      <div className="flex items-baseline gap-3">
+      <div className="slide-head">
+      <div className="slide-title flex items-baseline gap-3">
         <span className="shrink-0 text-[10pt] text-faint">{kicker}</span>
         <h2 className="text-[16pt] leading-tight font-bold tracking-tight">{title}</h2>
       </div>
       {hero ? (
-        <div className="mt-5 flex items-stretch gap-5">
+        <div className="slide-hero mt-5 flex items-stretch gap-5">
           <div className="shrink-0">
             {hero.before && <div className="font-mono text-[9.5pt] text-faint line-through decoration-faint/60">{hero.before}</div>}
             <div className="text-[20pt] leading-none font-bold tracking-tight whitespace-nowrap">{hero.value}</div>
             <div className="mt-1.5 text-[8.5pt] text-faint">{hero.label}</div>
           </div>
-          {lead && <p className="self-center border-l-2 border-fg pl-5 text-[11pt] leading-[1.7] text-muted">{lead}</p>}
+          {lead && <p className="slide-lead self-center border-l-2 border-fg pl-5 text-[11pt] leading-[1.7] text-muted">{lead}</p>}
         </div>
       ) : (
-        lead && <p className="mt-4 max-w-[158mm] text-[11pt] leading-[1.7] text-muted">{lead}</p>
+        lead && <p className="slide-lead-plain mt-4 max-w-[158mm] text-[11pt] leading-[1.7] text-muted">{lead}</p>
       )}
-      <div className="mt-7 flex-1 space-y-5">{children}</div>
+      </div>
+      <div className="slide-body mt-7 flex-1 space-y-5">{children}</div>
+      <div className="slide-foot">
       {results ? (
         <div className="mt-6 rounded-xl bg-fg px-5 py-4 text-white">
-          <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${results.length}, minmax(0, 1fr))` }}>
+          <div className="slide-results grid gap-4" data-n={results.length} style={{ gridTemplateColumns: `repeat(${results.length}, minmax(0, 1fr))` }}>
             {results.map((r) => (
               <div key={r.label}>
                 <div className="text-[13pt] leading-tight font-bold tracking-tight">{r.value}</div>
@@ -65,6 +68,7 @@ export function Slide({
           {cond}
         </p>
       )}
+      </div>
     </section>
   );
 }
@@ -302,4 +306,27 @@ export const deckStyles = `
   .print-doc { zoom: 1.14; max-width: 159.6mm; }
   .slide { break-after: page; min-height: 225mm; }
   .print-doc > .slide:last-child { break-after: auto; }
+`;
+
+/** Landscape 16:9 pages: title, number, lead and conclusion in a left column, the diagrams on the right. */
+export const wideStyles = `
+  @page { size: 338.67mm 190.5mm; margin: 13mm 9mm 14mm; }
+  body > header, body > footer { display: none !important; }
+  html, body { background: white !important; }
+  .print-doc { -webkit-print-color-adjust: exact; print-color-adjust: exact; max-width: none; }
+  .print-doc * { box-shadow: none !important; filter: none !important; }
+  .slide { display: grid !important; grid-template-columns: 86mm minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 12mm; height: 162mm; break-after: page; overflow: hidden; }
+  .print-doc > .slide:last-child { break-after: auto; }
+  .slide-head { grid-column: 1; grid-row: 1; }
+  .slide-foot { grid-column: 1; grid-row: 2; align-self: end; }
+  .slide-body { grid-column: 2; grid-row: 1 / span 2; margin-top: 0 !important; align-self: center; min-width: 0; }
+  .slide-title { flex-direction: column; align-items: flex-start !important; gap: 2mm !important; }
+  .slide-title h2 { font-size: 19pt; line-height: 1.3; }
+  .slide-hero { flex-direction: column; gap: 4mm !important; margin-top: 9mm !important; }
+  .slide-hero > div:first-child > div:nth-last-child(2) { font-size: 26pt; }
+  .slide-lead { align-self: stretch !important; border-left: 0 !important; padding-left: 0 !important; }
+  .slide-lead-plain { margin-top: 7mm !important; }
+  .slide-results[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; row-gap: 3mm; }
+  .slide.cover { grid-template-columns: minmax(0, 1fr) 132mm; }
+  .slide.cover .slide-body { align-self: stretch; }
 `;
