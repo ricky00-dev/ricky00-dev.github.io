@@ -73,12 +73,12 @@ export default function Home() {
         <div>
           <p className="text-sm font-medium text-muted">조성빈 · Backend · Product Engineer</p>
           <h1 className="mt-4 text-3xl leading-[1.25] font-bold tracking-tight sm:text-[2.5rem]">
-            백엔드부터 화면과 배포까지,
+            만든 서비스를
             <br />
-            서비스를 <span className="text-accent">끝까지</span> 만듭니다.
+            <span className="text-accent">운영까지 책임지는</span> 백엔드 개발자입니다.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            느린 원인은 끝까지 찾고, 줄일 수 없는 시간은 기다리지 않게 만듭니다.
+            서버를 만들고, 실기기로 확인하고, 운영하며 고칩니다.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3 text-sm font-medium">
             <Link href="/#projects" className="rounded-md bg-fg px-4 py-2.5 text-white transition hover:bg-fg/85">
